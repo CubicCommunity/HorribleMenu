@@ -5,47 +5,64 @@
 #include "../MenuFilterCells.hpp"
 #include "../MenuSafeModePopup.hpp"
 
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <util/Options.hpp>
+#include <util/Themes.hpp>
 
 #include <asp/iter.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/ui/utils.hpp>
+
+#include <rhatt/util/colors.hpp>
+#include <rhatt/util/strings.hpp>
+
+#include <cue/DropdownNode.hpp>
+
+#include <Geode/ui/Scrollbar.hpp>
+#include <Geode/ui/ScrollLayer.hpp>
+#include <Geode/ui/Notification.hpp>
+#include <Geode/ui/TextInput.hpp>
+#include <Geode/ui/LazySprite.hpp>
+#include <Geode/ui/GeodeUI.hpp>
 
 #include <Geode/utils/terminate.hpp>
 
+#include <Geode/binding/GameToolbox.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 Menu* Menu::s_inst = nullptr;
 
 struct Menu::Impl final {
-    bool devMode = mod->getSettingValue<bool>("dev-mode");
+    bool devMode = Mod::get()->getSettingValue<bool>("dev-mode");
 
     SillyTier selectedTier = SillyTier::None;
     std::string selectedCategory;
 
     std::string searchText;
 
-    bool showIncompatible = mod->getSettingValue<bool>("show-incompatible");
+    bool showIncompatible = Mod::get()->getSettingValue<bool>("show-incompatible");
 
     ScrollLayer* optionList = nullptr;
     ScrollLayer* categoryList = nullptr;
     TextInput* searchInput = nullptr;
 
     bool hasInternet = GameToolbox::doWeHaveInternet();
-    bool hideIfOffline = mod->getSettingValue<bool>("hide-if-offline");
+    bool hideIfOffline = Mod::get()->getSettingValue<bool>("hide-if-offline");
 
     MenuNothingNode* nothingLabel = nullptr;
 
     bool safeMode = OptionManager::get()->shouldBeSafeMode();
     std::string theme;
 
-    GLubyte bdOpacity = mod->getSettingValue<GLubyte>("menu-backdrop-opacity");
+    GLubyte bdOpacity = Mod::get()->getSettingValue<GLubyte>("menu-backdrop-opacity");
 
-    bool forceAnim = mod->getSettingValue<bool>("menu-force-animation");
-    bool useLegacy = mod->getSettingValue<bool>("menu-legacy-ui");
+    bool forceAnim = Mod::get()->getSettingValue<bool>("menu-force-animation");
+    bool useLegacy = Mod::get()->getSettingValue<bool>("menu-legacy-ui");
 
     CCNodeRGBA* extraMenu = nullptr;
     Label* debLabel = nullptr;
@@ -172,10 +189,10 @@ void Menu::setupSafeModeNode(bool safeMode) {
     if (m_impl->safeMode != safeMode) m_impl->safeMode = safeMode;
 }
 
-void Menu::setupImageBackground(cw::fs::PathView path) {
+void Menu::setupImageBackground(asp::fs::PathView path) {
     cue::resetNode(m_impl->themeBackground);
 
-    if (cw::fs::exists(path)) {
+    if (asp::fs::exists(path)) {
         if (m_impl->themeBgContainer) {
             m_impl->themeBackground = LazySprite::create(m_bgSprite->getScaledContentSize(), false);
             m_impl->themeBackground->setID("theme-bg");
@@ -271,7 +288,7 @@ void Menu::showAnimation() {
 }
 
 bool Menu::init(std::optional<std::string> theme) {
-    m_impl->theme = theme.has_value() ? std::move(*theme) : mod->getSettingValue<std::string>("theme");
+    m_impl->theme = theme.has_value() ? std::move(*theme) : Mod::get()->getSettingValue<std::string>("theme");
 
     if (!Popup::init(450.0f, 280.0f, themes::getBackgroundSprite(m_impl->theme))) return false;
 
@@ -542,7 +559,7 @@ bool Menu::init(std::optional<std::string> theme) {
                 "btn_kofi.png"_spr,
                 "support-us-btn",
                 [this](auto) {
-                    openSupportPopup(mod);
+                    openSupportPopup(Mod::get());
                 },
             },
         }
@@ -580,12 +597,12 @@ bool Menu::init(std::optional<std::string> theme) {
     m_mainLayer->addChild(m_impl->safeModeContainer, 9);
 
     setupSafeModeNode(m_impl->safeMode);
-    setupImageBackground(mod->getSettingValue<cw::fs::Path>("theme-background"));
+    setupImageBackground(Mod::get()->getSettingValue<asp::fs::Path>("theme-background"));
 
     auto loader = Loader::get();
 
     m_impl->debLabel = Label::create(
-        m_impl->devMode ? fmt::format("{} ({}) {} ({}, Geode {}, GD {})", mod->getName(), mod->getID(), mod->getVersion().toVString(), platform::getString(), loader->getVersion(), loader->getGameVersion()) : fmt::format("{} {} ", mod->getName(), mod->getVersion().toVString()),
+        m_impl->devMode ? fmt::format("{} ({}) {} ({}, Geode {}, GD {})", Mod::get()->getName(), Mod::get()->getID(), Mod::get()->getVersion().toVString(), platform::getString(), loader->getVersion(), loader->getGameVersion()) : fmt::format("{} {} ", Mod::get()->getName(), Mod::get()->getVersion().toVString()),
         "chatFont.fnt"
     );
     m_impl->debLabel->setID("debug-label");
@@ -620,7 +637,7 @@ bool Menu::init(std::optional<std::string> theme) {
             btns
         ),
         [](auto) {
-            openSettingsPopup(mod);
+            openSettingsPopup(Mod::get());
         }
     );
     settingsBtn->setID("settings-btn");
@@ -673,9 +690,9 @@ bool Menu::init(std::optional<std::string> theme) {
     };
 
     addEventListener(
-        SettingChangedEvent(mod, setting::SafeMode),
+        SettingChangedEvent(Mod::get(), setting::SafeMode),
         [this](std::shared_ptr<SettingV3> setting) {
-            if (!mod->getSettingValue<bool>(setting::DynamicSafeMode)) {
+            if (!Mod::get()->getSettingValue<bool>(setting::DynamicSafeMode)) {
                 auto settingBool = std::static_pointer_cast<BoolSettingV3>(setting);
                 setupSafeModeNode(settingBool->getValue());
             };
@@ -683,14 +700,14 @@ bool Menu::init(std::optional<std::string> theme) {
     );
 
     addEventListener(
-        SettingChangedEvent(mod, setting::DynamicSafeMode),
+        SettingChangedEvent(Mod::get(), setting::DynamicSafeMode),
         [this](std::shared_ptr<SettingV3>) {
             setupSafeModeNode(OptionManager::get()->shouldBeSafeMode());
         }
     );
 
     addEventListener(
-        SettingChangedEvent(mod, "theme-background"),
+        SettingChangedEvent(Mod::get(), "theme-background"),
         [this](std::shared_ptr<SettingV3> setting) {
             auto settingPath = std::static_pointer_cast<FileSettingV3>(setting);
             setupImageBackground(settingPath->getValue());
@@ -700,7 +717,7 @@ bool Menu::init(std::optional<std::string> theme) {
     addEventListener(
         OptionCheatingEvent(),
         [this](bool cheating) {
-            if (mod->getSettingValue<bool>(setting::DynamicSafeMode)) setupSafeModeNode(cheating);
+            if (Mod::get()->getSettingValue<bool>(setting::DynamicSafeMode)) setupSafeModeNode(cheating);
         }
     );
 

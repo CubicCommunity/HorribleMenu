@@ -1,14 +1,21 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/util/rng.hpp>
 
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 
+#include <Geode/binding/GameManager.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "freeze"
 
@@ -29,7 +36,7 @@ class $modify(FreezeMenuLayer, MenuLayer) {
         if (auto gm = GameManager::sharedState()) {
             // get and store user current fps
             float currentFPS = gm->m_customFPSTarget;
-            (void)mod->setSavedValue<float>("fps", currentFPS);
+            (void)Mod::get()->setSavedValue<float>("fps", currentFPS);
 
             log::debug("Stored current FPS: {}", currentFPS);
         };
@@ -64,7 +71,7 @@ class $modify(FreezePlayLayer, PlayLayer) {
         // default to user old fps
         auto gm = GameManager::sharedState();
 
-        float oldFPS = mod->getSavedValue<float>("fps");
+        float oldFPS = Mod::get()->getSavedValue<float>("fps");
 
         gm->setGameVariable("0116", true);
 
@@ -116,7 +123,7 @@ class $modify(FreezePlayLayer, PlayLayer) {
 
             gm->setGameVariable("0116", true);
 
-            auto oldFPS = mod->getSavedValue<float>("fps");
+            auto oldFPS = Mod::get()->getSavedValue<float>("fps");
 
             // Use seconds per frame, not raw FPS
             auto interval = (oldFPS > 10.0f) ? (1.0f / oldFPS) : (1.0f / 60.0f);  // minimum 10 FPS

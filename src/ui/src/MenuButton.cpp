@@ -1,24 +1,30 @@
 #include "../MenuButton.h"
 
-#include <Util.h>
+#include <hm.h>
 
-#include <rhatt/prelude.h>
+#include <Util.h>
 
 #include <ui/Menu.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Themes.hpp>
+
+#include <rhatt/util/serializer.hpp>
+
+#include <Geode/ui/OverlayManager.hpp>
+
+#include <Geode/binding/ButtonSprite.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 Ref<MenuButton> MenuButton::s_inst = nullptr;
 
 struct MenuButton::Impl final {
-    bool inLevel = mod->getSettingValue<bool>("floating-btn-level");
-    bool inEditor = mod->getSettingValue<bool>("floating-btn-editor");
+    bool inLevel = Mod::get()->getSettingValue<bool>("floating-btn-level");
+    bool inEditor = Mod::get()->getSettingValue<bool>("floating-btn-editor");
 
-    float scale = mod->getSettingValue<float>("floating-btn-scale");
-    GLubyte opacity = mod->getSettingValue<GLubyte>("floating-btn-opacity");
+    float scale = Mod::get()->getSettingValue<float>("floating-btn-scale");
+    GLubyte opacity = Mod::get()->getSettingValue<GLubyte>("floating-btn-opacity");
 
     bool isDragging = false;
     bool isMoving = false;
@@ -31,8 +37,8 @@ struct MenuButton::Impl final {
 
     bool isAnimating = false;
 
-    std::string theme = mod->getSettingValue<std::string>("theme");
-    std::string btnIcon = mod->getSettingValue<std::string>("floating-btn-icon");
+    std::string theme = Mod::get()->getSettingValue<std::string>("theme");
+    std::string btnIcon = Mod::get()->getSettingValue<std::string>("floating-btn-icon");
 
     bool isDistant(CCPoint const& ccp1, CCPoint const& ccp2, float max) const {
         return ccpDistance(ccp1, ccp2) <= max;
@@ -58,7 +64,7 @@ void MenuButton::setupSprite() {
     setScale(m_impl->scale);
     setOpacity(m_impl->opacity);
 
-    setVisible(mod->getSettingValue<bool>(setting::FloatingBtn));
+    setVisible(Mod::get()->getSettingValue<bool>(setting::FloatingBtn));
 
     addChild(m_impl->sprite);
 }
@@ -68,7 +74,7 @@ bool MenuButton::init() {
 
     setID("menu-btn"_spr);
     setAnchorPoint(cw::anchor::center);
-    setPosition(mod->getSavedValue<CCPoint>("menu-pos", m_impl->screenSize - 75.0f));
+    setPosition(Mod::get()->getSavedValue<CCPoint>("menu-pos", m_impl->screenSize - 75.0f));
     setTouchMode(kCCTouchesOneByOne);
     setTouchEnabled(true);
     setTouchPriority(-512);  // ewww touch priority
@@ -157,7 +163,7 @@ void MenuButton::ccTouchEnded(CCTouch* touch, CCEvent*) {
 
         m_impl->isDragging = false;
 
-        mod->setSavedValue<CCPoint>("menu-pos", getPosition());
+        Mod::get()->setSavedValue<CCPoint>("menu-pos", getPosition());
 
         if (m_impl->sprite) {
             m_impl->isAnimating = true;

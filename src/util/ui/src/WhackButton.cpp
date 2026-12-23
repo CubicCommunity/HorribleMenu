@@ -1,15 +1,21 @@
 #include "../WhackButton.hpp"
 
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/colors.hpp>
 
-#include <Geode/Geode.hpp>
+#include <cue/Util.hpp>
+
+#include <Geode/ui/BasedButtonSprite.hpp>
+#include <Geode/ui/ProgressBar.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
-static std::unordered_map<int, const char*> const g_severities = {
+static std::unordered_map<uint8_t, ZStringView> const SEVERITIES = {
     { 1, "diffIcon_01_btn_001.png" },
     { 2, "diffIcon_02_btn_001.png" },
     { 3, "diffIcon_03_btn_001.png" },
@@ -24,7 +30,7 @@ static std::unordered_map<int, const char*> const g_severities = {
 
 struct WhackButton::Impl final {
     uint8_t inputCount = 0;
-    uint8_t inputTarget = g_severities.size();
+    uint8_t inputTarget = SEVERITIES.size();
 
     float scale = cw::rng::get(0.875f, 0.625f);
 
@@ -56,7 +62,7 @@ void WhackButton::reload() {
 
     m_impl->button = Button::createWithNode(
         CircleButtonSprite::createWithSpriteFrameName(
-            g_severities.at(diff),
+            SEVERITIES.at(diff).c_str(),
             1.0f,
             m_impl->getButtonColor(diff)
         ),
@@ -82,7 +88,7 @@ void WhackButton::reload() {
 }
 
 bool WhackButton::init() {
-    m_impl->inputTarget = cw::rng::get<uint8_t>(g_severities.size(), 3);
+    m_impl->inputTarget = cw::rng::get<uint8_t>(SEVERITIES.size(), 3);
 
     if (!CCNode::init()) return false;
 

@@ -1,13 +1,18 @@
 #include "../InputMeter.hpp"
 
-#include <Util.h>
+#include <hm.h>
 
-#include <rhatt/prelude.h>
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/colors.hpp>
 
-#include <Geode/Geode.hpp>
+#include <Geode/ui/Layout.hpp>
+
+#include <Geode/binding/FMODLevelVisualizer.hpp>
+
+#include <Geode/cocos/sprite_nodes/CCSprite.h>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define PACE_RANGES 265.0f, 150.0f
 

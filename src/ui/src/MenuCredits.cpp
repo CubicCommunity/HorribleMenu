@@ -1,13 +1,24 @@
 #include "../MenuCredits.hpp"
 
-#include <Util.h>
+#include <hm.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Themes.hpp>
+
+#include <rhatt/ui/utils.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/WebRes.hpp>
+
+#include <cue/Util.hpp>
+#include <cue/PlayerIcon.hpp>
+
+#include <Geode/ui/Button.hpp>
+#include <Geode/ui/GeodeUI.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 // hardcoded lead devs for this build of horrible menu if web request fails
 static auto const g_defaultDevs = std::to_array<LeadDevIcon>({
@@ -22,8 +33,7 @@ static auto const g_defaultDevs = std::to_array<LeadDevIcon>({
     },
 });
 
-// hardcoded license description for this build of horrible menu if web request fails
-static auto constexpr g_defaultLicense =
+inline auto constexpr DEFAULT_LICENSE =
     "The current build of [Horrible Menu](mod:cubicstudios.horriblemenu) is licensed under the [GNU General Public License v3.0 (GPL-3.0)](https://github.com/CubicCommunity/HorribleMenu/blob/main/LICENSE.md).\n\n"
     "Third-party assets, API modifications, libraries, and other external resources are credited in the credits interface.";
 
@@ -196,7 +206,7 @@ bool MenuCredits::init(ZStringView theme) {
             "changelog-btn",
             "What's New?",
             [](auto) {
-                openChangelogPopup(mod);
+                openChangelogPopup(Mod::get());
             },
         },
     };
@@ -279,7 +289,7 @@ bool MenuCredits::init(ZStringView theme) {
             btns
         ),
         [](auto) {
-            openInfoPopup(mod);
+            openInfoPopup(Mod::get());
         }
     );
     modBtn->setID("mod-information-btn");

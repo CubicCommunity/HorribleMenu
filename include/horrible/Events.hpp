@@ -2,6 +2,8 @@
 
 #include "Option.hpp"
 
+#include <Geode/ui/Popup.hpp>
+
 #include <Geode/loader/Event.hpp>
 
 #include <Geode/utils/cocos.hpp>
@@ -24,9 +26,9 @@ namespace cs::brkd::horrible {
 
     inline geode::ListenerHandle* listenForHorribleOptionChanges(std::string id, geode::CopyableFunction<void(OptionSave)>&& callback) {
         return OptionEvent(std::move(id)).listen(std::move(callback)).leak();
-    };
+    }
 
     inline geode::ListenerHandle* listenForAllHorribleOptionChanges(geode::CopyableFunction<void(std::string_view, OptionSave)>&& callback) {
         return OptionEvent().listen(std::move(callback)).leak();
-    };
+    }
 };

@@ -1,14 +1,21 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/util/rng.hpp>
 
 #include <Geode/modify/PlayerObject.hpp>
 #include <Geode/modify/EnhancedGameObject.hpp>
 
+#include <Geode/binding/FMODAudioEngine.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "dementia"
 
@@ -43,7 +50,7 @@ class $modify(DementiaPlayerObject, PlayerObject) {
             auto bgchannel = fmod->m_backgroundMusicChannel;
             auto channel = bgchannel->getChannel(0, &musicChannel);
 
-            auto onGround = m_isOnGround && m_isOnGround2 && m_isOnGround3 && m_isOnGround4;
+            auto onGround = m_isOnGround && m_touchingGround && m_landedSinceFlip && m_wasTouchingGround;
 
             // dementia
             if (cw::rng::chance(f->chance)) {

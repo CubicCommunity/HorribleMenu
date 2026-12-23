@@ -1,13 +1,27 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <util/ui/TermsAndConditions.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/cursor.hpp>
+
+#include <cue/Util.hpp>
+
+#include <Geode/ui/Notification.hpp>
 
 #include <Geode/modify/GJBaseGameLayer.hpp>
 
+#include <Geode/binding/PlayLayer.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "terms_and_conditions"
 

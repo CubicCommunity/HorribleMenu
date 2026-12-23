@@ -1,13 +1,22 @@
 #include "../MenuOptionCell.hpp"
 
-#include <Util.h>
+#include <hm.h>
 
-#include <rhatt/prelude.h>
+#include <util/Options.hpp>
+#include <util/Themes.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/ui/consts.hpp>
+#include <rhatt/ui/utils.hpp>
+
+#include <rhatt/util/colors.hpp>
+
+#include <cue/Util.hpp>
+
+#include <Geode/ui/Toggler.hpp>
+#include <Geode/ui/Notification.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 bool MenuNothingNode::init(CCSize const& size, CCPoint const& pos) {
     if (!CCNode::init()) return false;

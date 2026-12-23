@@ -1,14 +1,26 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/strings.hpp>
+
+#include <Geode/ui/LazySprite.hpp>
 
 #include <Geode/modify/MenuLayer.hpp>
 #include <Geode/modify/PlayLayer.hpp>
 
+#include <Geode/binding/GJGameLevel.hpp>
+
+#include <Geode/cocos/misc_nodes/CCRenderTexture.h>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "mock"
 
@@ -33,7 +45,7 @@ class $modify(MockMenuLayer, MenuLayer) {
 
         // show a lazysprite for the first png found in the save dir
         if (cw::rng::chance(m_fields->chance)) {
-            auto const mockConfigPath = mod->getSaveDir() / "mock.json";
+            auto const mockConfigPath = Mod::get()->getSaveDir() / "mock.json";
             auto const mockConfig = file::readJson(mockConfigPath);
 
             log::trace("Reading path {}...", mockConfigPath);
@@ -52,7 +64,7 @@ class $modify(MockMenuLayer, MenuLayer) {
                 if (!id.empty()) {
                     log::trace("ID {} with percentage {} is valid", id, percent);
 
-                    auto const pngPath = mod->getSaveDir() / fmt::format("{}.png", id);
+                    auto const pngPath = Mod::get()->getSaveDir() / fmt::format("{}.png", id);
 
                     log::info("Displaying {}", pngPath);
 
@@ -132,24 +144,24 @@ class $modify(MockPlayLayer, PlayLayer) {
             renderTexture->end();
 
             if (auto image = renderTexture->newCCImage()) {
-                auto const path = mod->getSaveDir() / fmt::format("{}.png", id);
+                auto const path = Mod::get()->getSaveDir() / fmt::format("{}.png", id);
 
                 if (image->saveToFile(path.c_str(), false)) {
-                    auto const mockConfigPath = mod->getSaveDir() / "mock.json";
+                    auto const mockConfigPath = Mod::get()->getSaveDir() / "mock.json";
                     auto const mockConfig = file::readJson(mockConfigPath);  // get the saved fails to mock the player with :)
 
-                    auto toWrite = matjson::Value();  // what we're gonna write in the mock.json file
+                    matjson::Value toWrite;  // what we're gonna write in the mock.json file
 
                     if (mockConfig.isOk()) {
                         // unwrap the whole thing
                         auto mockConfigUnwr = mockConfig.unwrapOr(matjson::Value());
 
                         // overwrite this field (or add it) with the percent
-                        mockConfigUnwr[numToString(id)] = percentage;
+                        mockConfigUnwr[cw::fmtNum(id)] = percentage;
 
-                        toWrite = mockConfigUnwr;
+                        toWrite = std::move(mockConfigUnwr);
                     } else {
-                        toWrite = matjson::makeObject({ { numToString(id), percentage } });
+                        toWrite = matjson::makeObject({ { cw::fmtNum(id), percentage } });
                     };
 
                     if (!toWrite.isNull()) {
@@ -180,13 +192,13 @@ class $modify(MockPlayLayer, PlayLayer) {
         int id = m_level->m_levelID;
         int percentage = m_level->m_normalPercent;
 
-        auto const mockConfigPath = mod->getSaveDir() / "mock.json";
+        auto const mockConfigPath = Mod::get()->getSaveDir() / "mock.json";
         auto const mockConfig = file::readJson(mockConfigPath);  // get the saved levels to mock the player :)
 
         if (mockConfig.isOk()) {
             log::trace("Clearing mock record for {}", id);
             auto mockConfigUnwr = mockConfig.unwrapOr(matjson::Value());
-            mockConfigUnwr[numToString(id)].clear();
+            mockConfigUnwr[cw::fmtNum(id)].clear();
 
             auto const mockJson = file::writeToJson(mockConfigPath, mockConfigUnwr);
 

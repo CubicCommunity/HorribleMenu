@@ -1,19 +1,24 @@
 #include "../MenuSafeModePopup.hpp"
 
-#include <Util.h>
-
-#include <rhatt/prelude.h>
+#include <hm.h>
 
 #include <ui/Menu.h>
 #include <ui/MenuOptionCell.hpp>
 
-#include <Geode/Geode.hpp>
+#include <util/Themes.hpp>
+
+#include <rhatt/ui/utils.hpp>
+
+#include <Geode/ui/ScrollLayer.hpp>
+#include <Geode/ui/GeodeUI.hpp>
+
+#include <Geode/binding/ButtonSprite.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 bool MenuSafeModePopup::init() {
-    auto theme = mod->getSettingValue<std::string>("theme");
+    auto theme = Mod::get()->getSettingValue<std::string>("theme");
     auto btns = themes::getButtonSquareSprite(theme);
 
     if (!Popup::init({ 235.0f, 260.0f }, themes::getBackgroundSprite(theme))) return false;
@@ -74,7 +79,7 @@ bool MenuSafeModePopup::init() {
             themes::getCircleBaseColor(theme)
         ),
         [this](Button* sender) {
-            openSettingsPopup(mod);
+            openSettingsPopup(Mod::get());
             this->onClose(sender);
         }
     );

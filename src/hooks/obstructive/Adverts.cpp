@@ -1,13 +1,23 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <util/ui/RandomAd.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/cursor.hpp>
+
+#include <cue/Util.hpp>
 
 #include <Geode/modify/PlayLayer.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "ads"
 

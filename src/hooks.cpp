@@ -1,12 +1,20 @@
-#include <Util.h>
+#include <hm.h>
 
-#include <rhatt/prelude.h>
+#include <Util.h>
 
 #include <ranges>
 
 #include <ui/Menu.h>
 #include <ui/MenuButton.h>
 #include <ui/MenuSafeModePopup.hpp>
+
+#include <util/Themes.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/strings.hpp>
+
+#include <Geode/loader/SettingV3.hpp>
+#include <Geode/loader/GameEvent.hpp>
 
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/LevelEditorLayer.hpp>
@@ -15,7 +23,7 @@
 #include <Geode/modify/EndLevelLayer.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 inline std::vector<std::weak_ptr<Hook>> HOOKS_SAFE_MODE;
 inline std::vector<std::weak_ptr<Hook>> HOOKS_MENU_BTN;
@@ -39,7 +47,7 @@ namespace cs::brkd::horrible::hooks {
         log::trace("{} floating button", toggle ? "Showing" : "Hiding");
 
         if (auto fb = MenuButton::get()) {
-            auto toggleTo = mod->getSettingValue<bool>(setting::FloatingBtn) && ((editor ? fb->showInEditor() : fb->showInLevel()) || toggle);
+            auto toggleTo = Mod::get()->getSettingValue<bool>(setting::FloatingBtn) && ((editor ? fb->showInEditor() : fb->showInLevel()) || toggle);
 
             fb->setVisible(toggleTo);
             fb->setTouchEnabled(toggleTo);
@@ -67,7 +75,7 @@ $on_game(Loaded) {
     listenForSettingChanges<bool>(
         setting::SafeMode,
         [](bool value) {
-            if (!mod->getSettingValue<bool>(setting::DynamicSafeMode)) hooks::toggleSafeModeHooks(value);
+            if (!Mod::get()->getSettingValue<bool>(setting::DynamicSafeMode)) hooks::toggleSafeModeHooks(value);
         }
     );
 
@@ -97,7 +105,7 @@ $on_game(Loaded) {
 
     OptionCheatingEvent()
         .listen([](bool cheating) {
-            if (mod->getSettingValue<bool>(setting::DynamicSafeMode)) {
+            if (Mod::get()->getSettingValue<bool>(setting::DynamicSafeMode)) {
                 log::warn("Dynamic safe mode is now {}", cw::str::isOnOff(cheating));
                 hooks::toggleSafeModeHooks(cheating);
             };
@@ -135,7 +143,7 @@ class $modify(HMEndLevelLayer, EndLevelLayer) {
     void customSetup() {
         EndLevelLayer::customSetup();
 
-        if (mod->getSettingValue<bool>("safe-mode-indicator")) {
+        if (Mod::get()->getSettingValue<bool>("safe-mode-indicator")) {
             auto isSpriteSecret = cw::rng::fast() <= 5;
 
             auto btn = Button::createWithNode(
@@ -179,7 +187,7 @@ class $modify(HMFloatBtnPauseLayer, PauseLayer) {
     HORRIBLE_HOOK_INTERNAL(HOOKS_MENU_BTN, setting::FloatingBtn);
 
     void customSetup() {
-        auto toggle = mod->getSettingValue<bool>(setting::FloatingBtn);
+        auto toggle = Mod::get()->getSettingValue<bool>(setting::FloatingBtn);
 
         log::trace("{} floating button", toggle ? "Showing" : "Hiding");
         if (auto fb = MenuButton::get()) {

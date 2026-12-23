@@ -1,8 +1,9 @@
 #pragma once
 
-#include <util/Base.h>
+#include <Geode/utils/cocos.hpp>
+#include <Geode/utils/function.hpp>
 
-#include <Geode/Geode.hpp>
+#include <Geode/binding/GJGameLevel.hpp>
 
 namespace cs::brkd::horrible {
     namespace util {

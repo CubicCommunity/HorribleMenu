@@ -1,8 +1,6 @@
 #pragma once
 
-#include <Util.h>
-
-#include <Geode/Geode.hpp>
+#include <Geode/ui/Popup.hpp>
 
 namespace cs::brkd::horrible {
     class MenuSafeModePopup final : public geode::Popup {

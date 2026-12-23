@@ -5,9 +5,9 @@
 #include <rhatt/util/colors.hpp>
 #include <rhatt/util/strings.hpp>
 
-#include <cocos2d.h>
+#include <Geode/ui/BasedButtonSprite.hpp>
 
-#include <Geode/Geode.hpp>
+#include <Geode/loader/Mod.hpp>
 
 namespace cs::brkd::horrible {
     namespace util {
@@ -81,8 +81,8 @@ namespace cs::brkd::horrible {
                 return cw::colors::white;
             }
 
-            inline constexpr auto createThemeCircleSprite(geode::CircleBaseColor btns) {
-                return geode::CircleButtonSprite::createWithSpriteFrameName(cw::ui::sprites::close, 0.875f, btns, geode::CircleBaseSize::Small);
+            inline auto createThemeCircleSprite(geode::CircleBaseColor btns) {
+                return geode::CircleButtonSprite::createWithSpriteFrameName(cw::sprites::close, 0.875f, btns, geode::CircleBaseSize::Small);
             }
 
             // Floating button icon options

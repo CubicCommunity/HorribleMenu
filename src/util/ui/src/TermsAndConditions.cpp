@@ -1,14 +1,26 @@
 #include "../TermsAndConditions.hpp"
 
 #include <numbers>
+
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <util/Themes.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/ui/consts.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/cursor.hpp>
+
+#include <Geode/ui/General.hpp>
+#include <Geode/ui/MDTextArea.hpp>
+
+#include <Geode/binding/PlayLayer.hpp>
+#include <Geode/binding/ButtonSprite.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 struct TermsAndConditions::Impl final {
     Button* acceptBtn = nullptr;
@@ -24,7 +36,7 @@ TermsAndConditions::~TermsAndConditions() = default;
 bool TermsAndConditions::init(Callback&& cb) {
     m_impl->callback = std::move(cb);
 
-    auto const theme = mod->getSettingValue<std::string>("theme");
+    auto const theme = Mod::get()->getSettingValue<std::string>("theme");
 
     if (!Popup::init(420.0f, 240.0f, themes::getBackgroundSprite(theme))) return false;
 

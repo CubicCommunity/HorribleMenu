@@ -1,7 +1,5 @@
 #pragma once
 
-#include <horrible/API.h>
-
 #define HORRIBLE_SETUP_INTERFACE_FUNC_NAME hmSetupInterface
 
 #define HORRIBLE_SETUP_INTERFACE_FUNC void HORRIBLE_SETUP_INTERFACE_FUNC_NAME(bool on = true)

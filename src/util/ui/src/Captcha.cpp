@@ -1,16 +1,27 @@
 #include "../Captcha.hpp"
 
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <util/Themes.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/ui/utils.hpp>
+
+#include <rhatt/util/rng.hpp>
+
+#include <cue/Util.hpp>
+
+#include <Geode/ui/ProgressBar.hpp>
+#include <Geode/ui/TextArea.hpp>
+
+#include <Geode/binding/ButtonSprite.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 // id, sprite name
-static constexpr auto g_buttons = std::to_array<std::pair<const char*, const char*>>({
+static constexpr auto g_buttons = std::to_array<std::pair<ZStringView, ZStringView>>({
     { "The Yellow One", "icon_yellow.png"_spr },
     { "Furry", "icon_colonthree.png"_spr },
     { "Extreme David", "diffIcon_10_btn_001.png" },
@@ -53,7 +64,7 @@ void Captcha::setupVerifier(std::string btnID) {
 bool Captcha::init() {
     m_impl->expected = g_buttons[cw::rng::get(g_buttons.size() - 1)].first;
 
-    auto const theme = mod->getSettingValue<std::string>("theme");
+    auto const theme = Mod::get()->getSettingValue<std::string>("theme");
 
     if (!Popup::init({ 400.0f, 275.0f }, themes::getBackgroundSprite(theme))) return false;
 

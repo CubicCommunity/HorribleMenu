@@ -90,6 +90,20 @@ namespace cs::brkd::horrible {
 
     // Alias for `std::shared_ptr<Option>`
     using SharedOption = Option::SharedSelf;
+
+    struct OptionView final {
+        geode::ZStringView id;
+        geode::ZStringView name;
+        geode::ZStringView description;
+        geode::ZStringView category;
+        bool defaultToggleState;
+        SillyTier sillyTier;
+        bool isOnline;
+        bool requiresRestart;
+        std::unordered_set<Platform> const& supportedPlatforms;
+        bool isCheating;
+        geode::Mod const* integration = geode::Mod::get();
+    };
 };
 
 template <>

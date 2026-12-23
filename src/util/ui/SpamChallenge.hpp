@@ -1,6 +1,6 @@
 #pragma once
 
-#include <Geode/Geode.hpp>
+#include <Geode/binding/CCBlockLayer.hpp>
 
 namespace cs::brkd::horrible {
     namespace ui {

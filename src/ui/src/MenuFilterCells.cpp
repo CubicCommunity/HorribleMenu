@@ -1,17 +1,17 @@
 #include "../MenuFilterCells.hpp"
 
-#include <Util.h>
-
-#include <rhatt/prelude.h>
+#include <hm.h>
 
 #include <asp/iter.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/ui/utils.hpp>
+
+#include <rhatt/util/colors.hpp>
+
+#include <cue/Util.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
-
-static constexpr auto filterId = "abcdefghijklmnopqrstuvwxyz0123456789-_./ ";
+using namespace hm::prelude;
 
 bool MenuCategoryFilterCell::init(CCSize const& size, std::string category) {
     m_category = std::move(category);

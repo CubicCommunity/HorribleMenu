@@ -1,8 +1,6 @@
 #pragma once
 
-#include <Util.h>
-
-#include <Geode/Geode.hpp>
+#include <Geode/utils/cocos.hpp>
 
 namespace cs::brkd::horrible {
     class MenuButton final : public cocos2d::CCLayer {

@@ -1,10 +1,11 @@
 #pragma once
 
-#include <Util.h>
+#include <Geode/ui/Popup.hpp>
+#include <Geode/ui/Button.hpp>
 
-#include <util/Base.h>
+#include <Geode/utils/web.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/base/Singleton.hpp>
 
 namespace cs::brkd::horrible {
     struct LeadDevIcon final {
@@ -39,7 +40,7 @@ namespace cs::brkd::horrible {
         static MenuCredits* create(geode::ZStringView theme);
     };
 
-    class CreditsManager final : public base::Singleton<CreditsManager> {
+    class CreditsManager final : public cw::base::Singleton<CreditsManager> {
     private:
         std::vector<LeadDevIcon> m_leadDevs;
 

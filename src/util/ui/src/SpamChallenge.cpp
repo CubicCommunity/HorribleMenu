@@ -1,13 +1,18 @@
 #include "../SpamChallenge.hpp"
 
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/colors.hpp>
 
-#include <Geode/Geode.hpp>
+#include <cue/Util.hpp>
+
+#include <Geode/ui/ProgressBar.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 struct SpamChallenge::Impl final {
     uint8_t inputCount = 0;

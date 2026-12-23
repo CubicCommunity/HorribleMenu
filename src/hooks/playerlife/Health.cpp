@@ -1,13 +1,27 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/ui/consts.hpp>
+
+#include <rhatt/util/colors.hpp>
+
+#include <cue/Util.hpp>
+
+#include <Geode/ui/ProgressBar.hpp>
 
 #include <Geode/modify/PlayLayer.hpp>
 
+#include <Geode/binding/PlayerObject.hpp>
+#include <Geode/binding/UILayer.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "health"
 

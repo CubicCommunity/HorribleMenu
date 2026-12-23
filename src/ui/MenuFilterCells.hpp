@@ -1,8 +1,8 @@
 #pragma once
 
-#include <Util.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <Geode/ui/Toggler.hpp>
 
 namespace cs::brkd::horrible {
     class MenuCategoryFilterCell final : public cocos2d::CCMenu {

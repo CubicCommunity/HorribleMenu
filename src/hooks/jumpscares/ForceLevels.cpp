@@ -1,15 +1,26 @@
-#include <Util.h>
-
-#include <rhatt/prelude.h>
+#include <hm.h>
 
 #include <ranges>
 
-#include <Geode/Geode.hpp>
+#include <Util.h>
+
+#include <horrible/API.h>
+
+#include <util/Macros.h>
+#include <util/Options.hpp>
+#include <util/Jumpscares.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/strings.hpp>
+
+#include <Geode/ui/Notification.hpp>
 
 #include <Geode/modify/PlayLayer.hpp>
 
+#include <Geode/binding/PlayerObject.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 // concentrating all jumpscare options into this one file cuz we don't want em to interfere with each other through their own hooks
 

@@ -1,13 +1,27 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/colors.hpp>
+
+#include <cue/Util.hpp>
+
+#include <Geode/ui/ProgressBar.hpp>
 
 #include <Geode/modify/GJBaseGameLayer.hpp>
 
+#include <Geode/binding/PlayLayer.hpp>
+#include <Geode/binding/PlayerObject.hpp>
+#include <Geode/binding/UILayer.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "leap"
 
@@ -191,15 +205,15 @@ class $modify(LeapGJBaseGameLayer, GJBaseGameLayer) {
     }
 
     bool onGround(PlayerObject* player) const noexcept {
-        if (player) return player->m_isOnGround && player->m_isOnGround2 && player->m_isOnGround3 && player->m_isOnGround4;
+        if (player) return player->m_isOnGround && player->m_touchingGround && player->m_landedSinceFlip && player->m_wasTouchingGround;
         return false;
     }
 
     void setOnGround(PlayerObject* player, bool onGround) {
         player->m_isOnGround = onGround;
-        player->m_isOnGround2 = onGround;
-        player->m_isOnGround3 = onGround;
-        player->m_isOnGround4 = onGround;
+        player->m_touchingGround = onGround;
+        player->m_landedSinceFlip = onGround;
+        player->m_wasTouchingGround = onGround;
     }
 };
 

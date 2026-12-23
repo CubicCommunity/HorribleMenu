@@ -1,6 +1,8 @@
 #pragma once
 
-#include <Geode/Geode.hpp>
+#include <Geode/utils/function.hpp>
+
+#include <Geode/cocos/base_nodes/CCNode.h>
 
 namespace cs::brkd::horrible {
     namespace ui {

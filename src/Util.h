@@ -1,35 +1,11 @@
 #pragma once
 
-#include <horrible/API.h>
+#include <hm.h>
 
-#include <util/Include.h>
-#include <util/Macros.h>
-
-// #include <gdcord/gdc.h>
-
-#include <cue/Util.hpp>
-#include <cue/DropdownNode.hpp>
-#include <cue/PlayerIcon.hpp>
-#include <cue/RepeatingBackground.hpp>
-
-#include <asp/fs.hpp>
-
-#include <cocos2d.h>
-
-#include <matjson.hpp>
-
-#include <Geode/ui/Toggler.hpp>
-
-#include <Geode/ui/GeodeUI.hpp>
-
-#include <Geode/utils/web.hpp>
-#include <Geode/utils/cocos.hpp>
+#include <Geode/loader/Mod.hpp>
 
 // Quick utility methods for Horrible Menu
 namespace cs::brkd::horrible {
-    // Pointer to this Geode mod
-    inline static geode::Mod* mod = geode::Mod::get();
-
     namespace mods {
         inline bool isImagePlus() {
             return geode::Loader::get()->isModLoaded("prevter.imageplus");
@@ -67,12 +43,5 @@ namespace cs::brkd::horrible {
         inline constexpr auto chances = "Chances";
         inline constexpr auto obstructive = "Obstructive";
         inline constexpr auto misc = "Misc";
-    };
-
-    // All namespace includes
-    namespace prelude {
-        using namespace ::cs::brkd::horrible;
-        using namespace ::cs::brkd::horrible::ui;
-        using namespace ::cs::brkd::horrible::util;
     };
 };

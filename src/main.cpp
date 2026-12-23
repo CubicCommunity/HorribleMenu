@@ -1,18 +1,20 @@
-#include <Util.h>
-
-#include <rhatt/prelude.h>
+#include <hm.h>
 
 #include <ui/Menu.h>
 #include <ui/MenuButton.h>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/ui/utils.hpp>
+
+#include <Geode/loader/GameEvent.hpp>
+
+#include <Geode/ui/Notification.hpp>
 
 // #include <cheeseworks.moddevbranding/include/OptionalAPI.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
-static bool g_loadedOnce = false;
+static bool LOADED_ONCE = false;
 
 $on_game(Loaded) {
     MenuButton::get();  // initialize the floating button
@@ -72,13 +74,13 @@ $on_game(Loaded) {
         }
     );
 
-    ButtonSettingPressedEventV3(mod, "btn-popup")
+    ButtonSettingPressedEventV3(Mod::get(), "btn-popup")
         .listen([](std::string_view buttonKey) {
             menu::open();
         })
         .leak();
 
-    ButtonSettingPressedEventV3(mod, "utils")
+    ButtonSettingPressedEventV3(Mod::get(), "utils")
         .listen([](std::string_view buttonKey) {
             if (buttonKey == "copy-list") {
                 std::string list;
@@ -116,12 +118,12 @@ $on_game(Loaded) {
 
     // (void)branding::registerBrand(GEODE_MOD_ID, "https://moddev.cheeseworks.gay/cdn/cubic_horriblemenu.webp", branding::Type::URL);
 
-    g_loadedOnce = true;
+    LOADED_ONCE = true;
 }
 
 $on_game(TexturesLoaded) {
-    if (!g_loadedOnce) return;  // trigger the button setup to match graphics quality !!!
-    if (auto fb = MenuButton::get()) fb->setTheme(mod->getSettingValue<std::string>("theme"));
+    if (!LOADED_ONCE) return;  // trigger the button setup to match graphics quality !!!
+    if (auto fb = MenuButton::get()) fb->setTheme(Mod::get()->getSettingValue<std::string>("theme"));
 }
 
 $on_game(TexturesUnloaded) {

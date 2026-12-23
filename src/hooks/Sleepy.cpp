@@ -1,13 +1,18 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/util/rng.hpp>
 
 #include <Geode/modify/PlayerObject.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "sleepy"
 
@@ -71,7 +76,7 @@ class $modify(SleepyPlayerObject, PlayerObject) {
         auto f = m_fields.self();
 
         // player sleepy if not already in any stage
-        auto onGround = m_isOnGround || m_isOnGround2 || m_isOnGround3 || m_isOnGround4;
+        auto onGround = m_isOnGround || m_touchingGround || m_landedSinceFlip || m_wasTouchingGround;
         if (!f->m_sleepy && !f->m_waking && onGround) {
             log::debug("Making the player sleepy");
 

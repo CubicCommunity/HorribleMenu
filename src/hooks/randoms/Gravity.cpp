@@ -1,13 +1,18 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/util/rng.hpp>
 
 #include <Geode/modify/PlayerObject.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "gravity"
 
@@ -33,7 +38,7 @@ class $modify(GravityPlayerObject, PlayerObject) {
         auto f = m_fields.self();
 
         auto newGrav = std::round(cw::rng::pc() * (2.5f) * 100.0f) / 100.0f;
-        auto onGrnd = m_isOnGround || m_isOnGround2 || m_isOnGround3 || m_isOnGround4;
+        auto onGrnd = m_isOnGround || m_touchingGround || m_landedSinceFlip || m_wasTouchingGround;
 
         // Only set gravity if on flat ground (not on a slope) and not rotating
         if (onGrnd && !m_isRotating && !f->m_isOnSlope && !f->m_wasOnSlope) {

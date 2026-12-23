@@ -2,14 +2,25 @@
 
 #include <numbers>
 
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <util/Themes.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/colors.hpp>
+
+#include <asp/iter/collectors/SmallVec.hpp>
+
+#include <Geode/ui/ProgressBar.hpp>
+
+#include <Geode/cocos/draw_nodes/CCDrawNode.h>
+
+#include <Geode/binding/ButtonSprite.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 struct MathQuiz::Impl final {
     Richard* richard = nullptr;
@@ -38,7 +49,7 @@ MathQuiz::MathQuiz() : m_impl(std::make_unique<Impl>()) {}
 MathQuiz::~MathQuiz() = default;
 
 bool MathQuiz::init() {
-    auto const theme = mod->getSettingValue<std::string>("theme");
+    auto const theme = Mod::get()->getSettingValue<std::string>("theme");
 
     if (!CCBlockLayer::init()) return false;
 

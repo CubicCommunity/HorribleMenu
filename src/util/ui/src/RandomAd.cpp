@@ -1,16 +1,23 @@
 #include "../RandomAd.hpp"
 
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <util/Macros.h>
+#include <util/Themes.hpp>
+#include <util/Jumpscares.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/ui/nodes/WebSprite.hpp>
+
+#include <Geode/binding/PlayLayer.hpp>
+#include <Geode/binding/ButtonSprite.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 bool RandomAd::init() {
-    auto const theme = mod->getSettingValue<std::string>("theme");
+    auto const theme = Mod::get()->getSettingValue<std::string>("theme");
 
     if (!Popup::init(375.0f, 250.0f, themes::getBackgroundSprite(theme))) return false;
 

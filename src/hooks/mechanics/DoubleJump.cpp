@@ -1,13 +1,16 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
 
 #include <Geode/modify/PlayerObject.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "double_jump"
 
@@ -63,13 +66,13 @@ class $modify(DoubleJumpPlayerObject, PlayerObject) {
     }
 
     bool checkGround() noexcept {
-        return m_isOnGround && m_isOnGround2 && m_isOnGround3 && m_isOnGround4;
+        return m_isOnGround && m_touchingGround && m_landedSinceFlip && m_wasTouchingGround;
     }
 
     void setOnGround(bool onGround) {
         m_isOnGround = onGround;
-        m_isOnGround2 = onGround;
-        m_isOnGround3 = onGround;
-        m_isOnGround4 = onGround;
+        m_touchingGround = onGround;
+        m_landedSinceFlip = onGround;
+        m_wasTouchingGround = onGround;
     }
 };

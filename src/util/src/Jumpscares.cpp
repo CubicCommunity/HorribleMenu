@@ -2,13 +2,15 @@
 
 // #include <dankmeme.argon/argon.hpp>
 
-#include <Util.h>
+#include <hm.h>
 
-#include <rhatt/prelude.h>
+#include <rhatt/util/DelegateDirector.hpp>
 
 #include <asp/iter.hpp>
 
-#include <Geode/Geode.hpp>
+#include <Geode/binding/PlayLayer.hpp>
+#include <Geode/binding/GameLevelManager.hpp>
+#include <Geode/binding/GJUserScore.hpp>
 
 using namespace geode::prelude;
 using namespace cs::brkd::horrible::util;

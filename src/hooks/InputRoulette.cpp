@@ -1,14 +1,27 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <util/ui/InputMeter.hpp>
+
+#include <rhatt/util/rng.hpp>
+
+#include <cue/Util.hpp>
+
+#include <Geode/ui/Notification.hpp>
 
 #include <Geode/modify/PlayLayer.hpp>
 #include <Geode/modify/GJBaseGameLayer.hpp>
 
+#include <Geode/binding/UILayer.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "input_roulette"
 

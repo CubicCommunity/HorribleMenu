@@ -1,13 +1,16 @@
 #include "../JumpHealthMeter.hpp"
 
-#include <Util.h>
+#include <hm.h>
 
-#include <rhatt/prelude.h>
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/colors.hpp>
 
-#include <Geode/Geode.hpp>
+#include <cue/Util.hpp>
+
+#include <Geode/ui/ProgressBar.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define PACE_RANGES 50.0f, 25.0f
 

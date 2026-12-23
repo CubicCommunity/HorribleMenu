@@ -41,18 +41,17 @@ suggested by {their preferred name}
 
 Keep includes clean, make sure your IDE isn't configured to automatically add them, or things start to look messy!
 ```cpp
-// Include internal utility headers
-#include <Util.h>
+// Include namespace header
+#include <hm.h>
 
-// Include Geode headers
-#include <Geode/Geode.hpp>
+// Include other necessary headers here...
 
 // Whatever layer(s) are being hooked
 #include <Geode/modify/PlayerObject.hpp>
 
 // Include namespaces
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 // Then get to writing!
 ```

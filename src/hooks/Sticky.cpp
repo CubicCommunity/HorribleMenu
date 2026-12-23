@@ -1,13 +1,24 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/colors.hpp>
+
+#include <cue/Util.hpp>
 
 #include <Geode/modify/PlayerObject.hpp>
 
+#include <Geode/binding/PlayLayer.hpp>
+#include <Geode/binding/UILayer.hpp>
+
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "sticky"
 
@@ -86,8 +97,8 @@ class $modify(StickyPlayerObject, PlayerObject) {
     }
 
     bool checkGround() noexcept {
-        log::trace("1: {} 2: {} 3: {} 4: {}", m_isOnGround ? "y" : "n", m_isOnGround2 ? "y" : "n", m_isOnGround3 ? "y" : "n", m_isOnGround4 ? "y" : "n");
-        return m_isOnGround && m_isOnGround2 && m_isOnGround3 && m_isOnGround4;
+        log::trace("1: {} 2: {} 3: {} 4: {}", m_isOnGround ? "y" : "n", m_touchingGround ? "y" : "n", m_landedSinceFlip ? "y" : "n", m_wasTouchingGround ? "y" : "n");
+        return m_isOnGround && m_touchingGround && m_landedSinceFlip && m_wasTouchingGround;
     }
 
     void hitGround(GameObject* object, bool notFlipped) {

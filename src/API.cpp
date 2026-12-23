@@ -2,18 +2,16 @@
 #include <horrible/API.h>
 #include <horrible/OptionalAPI.hpp>
 
-#include <Util.h>
-
-#include <rhatt/prelude.h>
+#include <hm.h>
 
 // #include <gdcord/gdc.h>
 
 #include <ranges>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/util/strings.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible;
+using namespace hm::prelude;
 
 Result<OptionSave> matjson::Serialize<OptionSave>::fromJson(Value const& value) {
     OptionSave out;
@@ -152,25 +150,6 @@ uint64_t Option::getIDHash() const noexcept {
     return m_impl->idHash;
 }
 
-struct OptionManager::Impl final {
-    StringMap<SharedOption> options;  // Map of registered options
-
-    StringMap<std::vector<SharedOption>> categoryMap;  // Map of options bound to category name
-    StringMap<const Mod* const> integrations;          // Map of auto-registered external mods using this API
-
-    HashedMapU64<asp::BoxedString> optHashes;  // Map of FNV-1a-hashed option IDs to their string IDs
-    HashedMapU64<OptionSave> saveCache;        // Map of cached states
-
-    StringMap<std::vector<Callback>> delegates;  // Map of option ID to array of delegates to call when that option is toggled
-    std::unordered_set<uint64_t> enabledCheats;  // Map of currently enabled cheat options, used for dynamic safe mode
-
-    bool isAnticheat = false;                 // If a mod enabled anti-cheat mode
-    std::unordered_set<uint64_t> prevCheats;  // Options disable when anti-cheat was enabled
-};
-
-OptionManager::OptionManager() : m_impl(std::make_unique<Impl>()) {}
-OptionManager::~OptionManager() = default;
-
 bool Option::isEnabled() const& {
     return OptionManager::get()->isEnabled(getID());
 }
@@ -196,6 +175,25 @@ Option::SharedSelf Option::create(std::string id, const Mod* integration) {
     return std::make_shared<Option>(std::move(id), integration);
 }
 
+struct OptionManager::Impl final {
+    StringMap<SharedOption> options;  // Map of registered options
+
+    StringMap<std::vector<SharedOption>> categoryMap;  // Map of options bound to category name
+    StringMap<const Mod* const> integrations;          // Map of auto-registered external mods using this API
+
+    HashedMapU64<asp::BoxedString> optHashes;  // Map of FNV-1a-hashed option IDs to their string IDs
+    HashedMapU64<OptionSave> saveCache;        // Map of cached states
+
+    StringMap<std::vector<Callback>> delegates;  // Map of option ID to array of delegates to call when that option is toggled
+    std::unordered_set<uint64_t> enabledCheats;  // Map of currently enabled cheat options, used for dynamic safe mode
+
+    bool isAnticheat = false;                 // If a mod enabled anti-cheat mode
+    std::unordered_set<uint64_t> prevCheats;  // Options disable when anti-cheat was enabled
+};
+
+OptionManager::OptionManager() : m_impl(std::make_unique<Impl>()) {}
+OptionManager::~OptionManager() = default;
+
 void OptionManager::registerCategory(std::string category, SharedOption option) {
     auto it = m_impl->categoryMap.find(category);
 
@@ -208,11 +206,11 @@ void OptionManager::registerCategory(std::string category, SharedOption option) 
 }
 
 void OptionManager::registerMod(const Mod* mod) {
-    if (!isModRegistered(mod->getID())) {
-        log::trace("Attempting to register integrated mod {}...", mod->getID());
-        if (mod->getID() == GEODE_MOD_ID) return;
+    if (!isModRegistered(Mod::get()->getID())) {
+        log::trace("Attempting to register integrated mod {}...", Mod::get()->getID());
+        if (Mod::get()->getID() == GEODE_MOD_ID) return;
 
-        std::string id = mod->getID();
+        std::string id = Mod::get()->getID();
         m_impl->integrations.emplace(std::move(id), mod);
     };
 }
@@ -345,12 +343,12 @@ bool OptionManager::getDefaultToggleState(std::string_view id) const noexcept {
 
 OptionSave OptionManager::getOption(std::string_view id) const {
     if (auto opt = getOptionInfo(id).lock()) return getOption(opt->getIDHash());
-    return mod->getSavedValue<OptionSave>(id, OptionSave{ getDefaultToggleState(id) });
+    return Mod::get()->getSavedValue<OptionSave>(id, OptionSave{ getDefaultToggleState(id) });
 }
 
 OptionSave OptionManager::getOption(uint64_t id) const {
     if (auto const it = m_impl->saveCache.find(id); it != m_impl->saveCache.end()) return it->second;
-    if (auto const it = m_impl->optHashes.find(id); it != m_impl->optHashes.end()) return mod->getSavedValue<OptionSave>(it->second, OptionSave{ getDefaultToggleState(it->second.c_str()) });
+    if (auto const it = m_impl->optHashes.find(id); it != m_impl->optHashes.end()) return Mod::get()->getSavedValue<OptionSave>(it->second, OptionSave{ getDefaultToggleState(it->second.c_str()) });
 
     return {};
 }
@@ -386,8 +384,8 @@ size_t OptionManager::getDelegateCount(uint64_t id) const noexcept {
 }
 
 bool OptionManager::shouldBeSafeMode() const noexcept {
-    if (mod->getSettingValue<bool>("dyn-safe-mode")) return isCheatEnabled();
-    return mod->getSettingValue<bool>("safe-mode");
+    if (Mod::get()->getSettingValue<bool>("dyn-safe-mode")) return isCheatEnabled();
+    return Mod::get()->getSettingValue<bool>("safe-mode");
 }
 
 void OptionManager::toggleOption(std::string_view id, bool enable) {
@@ -414,7 +412,7 @@ void OptionManager::setOption(std::string_view id, bool enable, bool pin, bool v
         auto const save = OptionSave{ enable, pin, viewed };
 
         queueInMainThread([id = std::string{ id }, save]() {
-            (void)mod->setSavedValue(id, save);
+            (void)Mod::get()->setSavedValue(id, save);
         });
 
         m_impl->saveCache[opt->getIDHash()] = save;

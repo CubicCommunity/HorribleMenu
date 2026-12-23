@@ -1,14 +1,19 @@
+#include <hm.h>
+
 #include <Util.h>
 
-#include <rhatt/prelude.h>
+#include <horrible/API.h>
 
-#include <Geode/Geode.hpp>
+#include <util/Macros.h>
+#include <util/Options.hpp>
+
+#include <rhatt/util/rng.hpp>
 
 #include <Geode/modify/LevelPage.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 
 using namespace geode::prelude;
-using namespace cs::brkd::horrible::prelude;
+using namespace hm::prelude;
 
 #define THIS_ID "placebo"
 
@@ -21,7 +26,7 @@ static auto const o = Option::create(THIS_ID)
                           ->autoRegister();
 
 void placeboEffect() {
-    if (cw::rng::fast() <= 1) {  // 1% chance :trol:
+    if (cw::rng::chance(1)) {
         log::warn("Placebo effect activated! Toggling all options...");
 
         for (auto const& o : options::getAll()) {

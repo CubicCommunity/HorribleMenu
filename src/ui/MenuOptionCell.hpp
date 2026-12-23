@@ -1,8 +1,6 @@
 #pragma once
 
-#include <Util.h>
-
-#include <Geode/Geode.hpp>
+#include <horrible/API.h>
 
 namespace cs::brkd::horrible {
     class MenuNothingNode final : public cocos2d::CCNode {

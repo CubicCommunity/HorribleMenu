@@ -5,8 +5,6 @@
 #include "Events.hpp"
 #include "Option.hpp"
 
-#include <cocos2d.h>
-
 #include <matjson.hpp>
 
 #include <Geode/Result.hpp>
