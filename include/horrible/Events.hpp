@@ -16,10 +16,12 @@ namespace cs::brkd::horrible {
         using GlobalEvent::GlobalEvent;
     };
 
-    struct OptionCheatingEvent final : public geode::Event<OptionEvent, bool(bool)> {
+    // Event for cheat detection
+    struct OptionCheatingEvent final : geode::Event<OptionCheatingEvent, bool(bool)> {
         using Event::Event;
     };
 
+    // Event for listening to the user open the menu
     struct MenuEvent final : geode::Event<MenuEvent, bool(geode::Ref<geode::Popup>, bool)> {
         using Event::Event;
     };

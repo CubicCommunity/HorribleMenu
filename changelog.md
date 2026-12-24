@@ -1,3 +1,6 @@
+# v1.4.1 
+- Fix crash with remotely-fetched images
+
 # v1.4.0 
 - Ported to Geometry Dash `2.209x`
   - Raised minimum Geode loader support to `v6.0.0`

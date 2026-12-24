@@ -4,8 +4,6 @@
 
 #include <asp/ptr/BoxedString.hpp>
 
-#include <Geode/utils/ZStringView.hpp>
-
 #include <Geode/loader/Mod.hpp>
 
 #include <Geode/platform/platform.hpp>

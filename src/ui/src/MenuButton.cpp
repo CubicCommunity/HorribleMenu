@@ -8,7 +8,7 @@
 
 #include <util/Themes.hpp>
 
-#include <rhatt/util/serializer.hpp>
+#include <rhatt/json/Include.h>
 
 #include <Geode/ui/OverlayManager.hpp>
 

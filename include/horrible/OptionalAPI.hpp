@@ -13,8 +13,9 @@
 #define MY_MOD_ID "cubicstudios.horriblemenu"
 
 namespace cs::brkd::horrible {
-    // Metadata for a horrible option
-    struct OptionV2 final {
+    /// Metadata for a horrible option
+    /// @deprecated Use `hm::api::OptionView` instead
+    struct [[deprecated("Use hm::api::OptionView instead")]] OptionV2 final {
     private:
         const geode::Mod* const integration = nullptr;  // External mod that registered this option
 
@@ -62,8 +63,9 @@ namespace cs::brkd::horrible {
         }
     };
 
-    // Optional bridge to option manager for Horrible Menu
-    class OptionManagerV2 final {
+    /// Optional bridge to option manager for Horrible Menu
+    /// @deprecated Use `hm::api::options` namespace instead
+    class [[deprecated("Use hm::api::options namespace instead")]] OptionManagerV2 final {
     public:
         /// Register a new option
         /// @param option Constructed option object
@@ -84,5 +86,32 @@ namespace cs::brkd::horrible {
 
         /// Check the state of anti-cheat
         GEODE_EVENT_EXPORT_MEMBER_STATIC(bool, isAnticheatEnabled, (), ());
+    };
+
+    namespace option {
+        /// Register a new option
+        /// @param option Constructed option object
+        GEODE_EVENT_EXPORT(geode::Result<>, registerNew, (OptionView const& option), (option));
+
+        /// Set the toggle state of an option
+        /// @param id The ID of the option to toggle
+        /// @param enable Boolean to toggle to
+        GEODE_EVENT_EXPORT(void, toggle, (std::string_view id, bool enable), (id, enable));
+
+        /// Quickly check the toggle state of an option
+        /// @param id The ID of the option to check
+        GEODE_EVENT_EXPORT(bool, isEnabled, (std::string_view id), (id));
+
+        /// Returns a vector with references to all registered options
+        GEODE_EVENT_EXPORT(std::vector<OptionView>, getAll, (), ());
+    };
+
+    namespace anticheat {
+        /// Set the state of anti-cheat
+        /// @param enable Boolean to toggle to
+        GEODE_EVENT_EXPORT(void, toggle, (bool enable), (enable));
+
+        /// Check the state of anti-cheat
+        GEODE_EVENT_EXPORT(bool, isEnabled, (), ());
     };
 };

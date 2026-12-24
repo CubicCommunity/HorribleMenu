@@ -11,7 +11,6 @@
 
 #include <Geode/utils/function.hpp>
 #include <Geode/utils/StringMap.hpp>
-#include <Geode/utils/ZStringView.hpp>
 
 // Container for Horrible Menu API functions
 namespace cs::brkd::horrible {

@@ -2,6 +2,9 @@
 #include <horrible/API.h>
 #include <horrible/OptionalAPI.hpp>
 
+#include <horrible/Events.hpp>
+#include <horrible/Option.hpp>
+
 #include <hm.h>
 
 // #include <gdcord/gdc.h>
@@ -508,5 +511,62 @@ void OptionManagerV2::toggleAnticheat(bool enable) {
 }
 
 bool OptionManagerV2::isAnticheatEnabled() {
+    return OptionManager::get()->isAnticheatEnabled();
+}
+
+Result<> option::registerNew(OptionView const& option) {
+    return OptionManager::get()->registerOption(
+        Option::create(
+            option.id,
+            option.integration
+        )
+            ->setName(option.name)
+            ->setDescription(option.description)
+            ->setCategory(option.category)
+            ->setDefaultToggleState(option.defaultToggleState)
+            ->setSillyTier(option.sillyTier)
+            ->setOnline(option.isOnline)
+            ->setRequiresRestart(option.requiresRestart)
+            ->setSupportedPlatforms(option.supportedPlatforms)
+            ->setCheating(option.isCheating)
+    );
+}
+
+void option::toggle(std::string_view id, bool enable) {
+    OptionManager::get()->toggleOption(id, enable);
+}
+
+bool option::isEnabled(std::string_view id) {
+    return OptionManager::get()->isEnabled(id);
+}
+
+std::vector<OptionView> option::getAll() {
+    std::vector<OptionView> out;
+
+    auto const& options = OptionManager::get()->getAllOptions();
+    out.reserve(options.size());
+
+    for (auto const& opt : options | std::views::values) out.push_back({
+        .id = opt->getID(),
+        .name = opt->getName(),
+        .description = opt->getDescription(),
+        .category = opt->getCategory(),
+        .defaultToggleState = opt->getDefaultToggleState(),
+        .sillyTier = opt->getSillyTier(),
+        .isOnline = opt->isOnline(),
+        .requiresRestart = opt->isRestartRequired(),
+        .supportedPlatforms = opt->getSupportedPlatforms(),
+        .isCheating = opt->isCheating(),
+        .integration = opt->getIntegration(),
+    });
+
+    return out;
+}
+
+void anticheat::toggle(bool enable) {
+    OptionManager::get()->toggleAnticheat(enable);
+}
+
+bool anticheat::isEnabled() {
     return OptionManager::get()->isAnticheatEnabled();
 }

@@ -4,6 +4,8 @@
 
 #include <hm.h>
 
+#include <horrible/API.h>
+
 #include <rhatt/util/strings.hpp>
 
 using namespace geode::prelude;
