@@ -1,5 +1,7 @@
 # v1.4.1 
 - Fix crash with remotely-fetched images
+- Discord links changed
+- Internal reworks
 
 # v1.4.0 
 - Ported to Geometry Dash `2.209x`
