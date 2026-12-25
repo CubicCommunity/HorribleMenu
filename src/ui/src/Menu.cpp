@@ -539,15 +539,7 @@ bool Menu::init(std::optional<std::string> theme) {
                     NOTIFY_INTERNET_IF_OFFLINE;
 
                     // if (!argon::signedIn()) {
-                    cw::showAlert(
-                        "Discord",
-                        "Join the <cf>Cubic Studios</c> <cj>official community Discord server</c>?",
-                        "Cancel",
-                        "OK",
-                        [](auto, bool ok) {
-                            if (ok) web::openLinkInBrowser("https://www.dsc.gg/cubic");
-                        }
-                    );
+                    cw::popups::showDiscord();
 
                     return;
                     // };

@@ -62,6 +62,4 @@ View our stance on the use of AI in Cubic's work and how to use it for this proj
 ## Issues
 If you found a reproduceable bug, you're welcome to [open an issue](../../issues/) describing your case. Please be sure to provide as many details as possible. If you're having issues with crashing, please always provide a crashlog.
 
-To submit ideas for new features, we'd prefer you join the [Cubic Studios Discord server](https://www.dsc.gg/cubic) and send ideas through our support channel. Make sure to mark your post as a suggestion using the appropriate tag!
-
 See our [Code of Conduct](CODE_OF_CONDUCT.md) for community standards.

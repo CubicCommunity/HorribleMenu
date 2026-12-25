@@ -17,7 +17,7 @@
     "links": {
         "source": "https://github.com/CubicCommunity/HorribleMenu",
         "homepage": "https://breakeode.cubicstudios.xyz/",
-        "community": "https://www.dsc.gg/cubic"
+        "community": "https://cwrk.cc/discord"
     },
     "tags": [
         "joke",
@@ -46,6 +46,9 @@
         ]
     },
     "settings": {
+        "kofi": {
+            "type": "custom:kofi"
+        },
         "btn-popup": {
             "type": "button",
             "name": "Menu Button",

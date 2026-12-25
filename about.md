@@ -52,9 +52,9 @@ class $modify(MyPlayLayer, PlayLayer) {
 ![💻](frame:geode.loader/github.png?scale=0.375) **[Contribute to Horrible Menu on GitHub](https://github.com/CubicCommunity/HorribleMenu)**
 
 #### Community
-Projects like *Horrible Menu* are carried by community support and hype. If you're looking for a sprawling yet cozy space to hang out with other cool people, consider joining [Cubic Studios's community Discord server](https://www.dsc.gg/cubic)!
+Projects like *Horrible Menu* are carried by community support and hype. If you're looking for a sprawling yet cozy space to hang out with other cool people, consider joining [Cheeseworks's community Discord server](https://cwrk.cc/discord)!
 
-![🏘](frame:gj_discordIcon_001.png?scale=0.375) **[Join Cubic Community on Discord](https://www.dsc.gg/cubic)**
+![🏘](frame:gj_discordIcon_001.png?scale=0.375) **[Join Cheeze Gang on Discord](https://cwrk.cc/discord)**
 
 ---
 

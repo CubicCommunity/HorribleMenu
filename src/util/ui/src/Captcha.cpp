@@ -13,7 +13,6 @@
 #include <cue/Util.hpp>
 
 #include <Geode/ui/ProgressBar.hpp>
-#include <Geode/ui/TextArea.hpp>
 
 #include <Geode/binding/ButtonSprite.hpp>
 
@@ -124,10 +123,11 @@ bool Captcha::init() {
 
     m_mainLayer->addChild(hintID, 1);
 
-    auto hint = SimpleTextArea::create("Press all the buttons with", cw::font::chat, 0.5f, bg->getScaledContentWidth() * 0.875f);
+    auto hint = Label::create("Press all the buttons with", cw::font::chat);
     hint->setID("hint");
-    hint->setColor(to4B(cw::colors::yellow));
-    hint->setAlignment(kCCTextAlignmentCenter);
+    hint->setLimitLabelWidth(bg->getScaledContentWidth() * 0.875f, 0.5f);
+    hint->setColor(cw::colors::yellow);
+    hint->setAlignment(Label::Alignment::Center);
     hint->setPosition({ m_impl->verifier->getPositionX(), hintID->getPositionY() + 10.0f });
 
     m_mainLayer->addChild(hint);

@@ -5,6 +5,9 @@
 
 #include <rhatt/ui/utils.hpp>
 
+#include <rhatt/ui/nodes/KofiSetting.hpp>
+
+#include <Geode/loader/ModEvent.hpp>
 #include <Geode/loader/GameEvent.hpp>
 
 #include <Geode/ui/Notification.hpp>
@@ -128,4 +131,8 @@ $on_game(TexturesLoaded) {
 
 $on_game(TexturesUnloaded) {
     cue::resetNode(MenuButton::get());
+}
+
+$on_mod(Loaded) {
+    (void)Mod::get()->registerCustomSettingType("kofi", &cw::KofiSettingV3::parse);
 }
