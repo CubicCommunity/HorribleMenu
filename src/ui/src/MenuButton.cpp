@@ -8,6 +8,8 @@
 
 #include <util/Themes.hpp>
 
+#include <rhatt/ui/anchor.hpp>
+
 #include <rhatt/json/Include.h>
 
 #include <Geode/ui/OverlayManager.hpp>

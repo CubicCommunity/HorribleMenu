@@ -8,7 +8,10 @@
 
 #include <util/Themes.hpp>
 
+#include <rhatt/ui/anchor.hpp>
+
 #include <rhatt/util/rng.hpp>
+#include <rhatt/util/sfx.hpp>
 #include <rhatt/util/colors.hpp>
 
 #include <asp/iter/collectors/SmallVec.hpp>

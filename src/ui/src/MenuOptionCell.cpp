@@ -5,6 +5,7 @@
 #include <util/Options.hpp>
 #include <util/Themes.hpp>
 
+#include <rhatt/ui/anchor.hpp>
 #include <rhatt/ui/consts.hpp>
 #include <rhatt/ui/utils.hpp>
 

@@ -8,7 +8,11 @@
 #include <util/Themes.hpp>
 #include <util/Jumpscares.hpp>
 
+#include <rhatt/ui/anchor.hpp>
+
 #include <rhatt/ui/nodes/WebSprite.hpp>
+
+#include <rhatt/util/sfx.hpp>
 
 #include <Geode/binding/PlayLayer.hpp>
 #include <Geode/binding/ButtonSprite.hpp>

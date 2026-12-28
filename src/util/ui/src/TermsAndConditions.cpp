@@ -11,6 +11,7 @@
 #include <rhatt/ui/consts.hpp>
 
 #include <rhatt/util/rng.hpp>
+#include <rhatt/util/sfx.hpp>
 #include <rhatt/util/cursor.hpp>
 
 #include <Geode/ui/General.hpp>

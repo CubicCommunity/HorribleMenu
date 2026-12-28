@@ -6,10 +6,11 @@
 
 #include <util/Themes.hpp>
 
+#include <rhatt/ui/anchor.hpp>
 #include <rhatt/ui/utils.hpp>
 
 #include <rhatt/util/rng.hpp>
-#include <rhatt/util/WebRes.hpp>
+#include <rhatt/util/web.hpp>
 
 #include <cue/Util.hpp>
 #include <cue/PlayerIcon.hpp>

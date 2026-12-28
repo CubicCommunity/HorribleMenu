@@ -6,9 +6,11 @@
 
 #include <util/Themes.hpp>
 
+#include <rhatt/ui/anchor.hpp>
 #include <rhatt/ui/utils.hpp>
 
 #include <rhatt/util/rng.hpp>
+#include <rhatt/util/sfx.hpp>
 
 #include <cue/Util.hpp>
 

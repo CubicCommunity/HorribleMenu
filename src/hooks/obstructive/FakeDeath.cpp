@@ -7,7 +7,7 @@
 #include <util/Macros.h>
 #include <util/Options.hpp>
 
-#include <rhatt/util.hpp>
+#include <rhatt/util/sfx.hpp>
 
 #include <Geode/modify/PlayLayer.hpp>
 

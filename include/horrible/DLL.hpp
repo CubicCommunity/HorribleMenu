@@ -1,5 +1,7 @@
 #pragma once
 
+#include <Geode/platform/platform.hpp>
+
 #ifdef GEODE_IS_WINDOWS
 #ifdef HorribleMenu_EXPORTS
 #define BRKD_HORRIBLE_API_DLL __declspec(dllexport)

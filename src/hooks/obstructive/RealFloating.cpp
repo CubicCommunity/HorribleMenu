@@ -9,6 +9,7 @@
 #include <util/Themes.hpp>
 
 #include <rhatt/util/rng.hpp>
+#include <rhatt/util/sfx.hpp>
 
 #include <cue/Util.hpp>
 

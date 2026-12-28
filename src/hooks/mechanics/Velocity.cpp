@@ -7,6 +7,8 @@
 #include <util/Macros.h>
 #include <util/Options.hpp>
 
+#include <rhatt/ui/anchor.hpp>
+
 #include <rhatt/util/rng.hpp>
 #include <rhatt/util/colors.hpp>
 

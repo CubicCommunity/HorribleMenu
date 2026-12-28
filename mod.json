@@ -8,7 +8,7 @@
     },
     "id": "cubicstudios.horriblemenu",
     "name": "Horrible Menu",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "developers": [
         "Team Breakeode",
         "Cheeseworks"
@@ -39,6 +39,9 @@
                 "resources/btns/*.png"
             ]
         }
+    },
+    "dependencies": {
+        "cheeseworks.api": ">=1.0.0"
     },
     "api": {
         "include": [

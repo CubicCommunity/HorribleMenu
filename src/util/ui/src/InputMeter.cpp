@@ -2,6 +2,8 @@
 
 #include <hm.h>
 
+#include <rhatt/ui/anchor.hpp>
+
 #include <rhatt/util/rng.hpp>
 #include <rhatt/util/colors.hpp>
 

@@ -12,8 +12,10 @@
 #include <util/Options.hpp>
 #include <util/Themes.hpp>
 
+#include <asp/fs.hpp>
 #include <asp/iter.hpp>
 
+#include <rhatt/ui/anchor.hpp>
 #include <rhatt/ui/utils.hpp>
 
 #include <rhatt/util/colors.hpp>
