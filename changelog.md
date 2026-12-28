@@ -1,5 +1,6 @@
 # v1.4.2 
 - Integrated [Rat's Library](https://geode-sdk.org/mods/cheeseworks.api) API mod
+- Possibly fix an API linking issue
 
 # v1.4.1 
 - Fix crash with remotely-fetched images
