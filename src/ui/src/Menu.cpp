@@ -550,7 +550,7 @@ bool Menu::init(std::optional<std::string> theme) {
                 },
             },
             {
-                "btn_kofi.png"_spr,
+                "btn_kofi.png"_rat,
                 "support-us-btn",
                 [this](auto) {
                     openSupportPopup(Mod::get());
