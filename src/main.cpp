@@ -19,6 +19,10 @@ using namespace hm::prelude;
 
 static bool LOADED_ONCE = false;
 
+$on_mod(Loaded) {
+    (void)Mod::get()->registerCustomSettingType("kofi", &cw::KofiSettingV3::parse);
+}
+
 $on_game(Loaded) {
     MenuButton::get();  // initialize the floating button
 
@@ -131,8 +135,4 @@ $on_game(TexturesLoaded) {
 
 $on_game(TexturesUnloaded) {
     cue::resetNode(MenuButton::get());
-}
-
-$on_mod(Loaded) {
-    (void)Mod::get()->registerCustomSettingType("kofi", &cw::KofiSettingV3::parse);
 }
