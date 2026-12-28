@@ -39,7 +39,7 @@ class $modify(MathPlayLayer, PlayLayer) {
         Ref<MathQuiz> currentMath = nullptr;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             cue::resetNode(m_fields->currentMath);
 

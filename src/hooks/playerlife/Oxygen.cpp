@@ -45,7 +45,7 @@ class $modify(OxygenPlayLayer, PlayLayer) {
         Label* oxygenLabel = nullptr;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         auto f = m_fields.self();
 
         if (!on) {

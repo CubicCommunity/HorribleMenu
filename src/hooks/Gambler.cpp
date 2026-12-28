@@ -36,7 +36,7 @@ class $modify(GamblerPlayLayer, PlayLayer) {
         bool triggered = false;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             unschedule(schedule_selector(GamblerPlayLayer::gamblerCheck));
 

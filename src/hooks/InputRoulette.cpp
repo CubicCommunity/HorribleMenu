@@ -39,7 +39,7 @@ class $modify(InputRouletteGJBaseGameLayer, GJBaseGameLayer) {
         InputMeter* inputMeter = nullptr;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         auto f = m_fields.self();
 
         if (!on) return cue::resetNode(f->inputMeter);

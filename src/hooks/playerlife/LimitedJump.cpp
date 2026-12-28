@@ -37,7 +37,7 @@ class $modify(LimitedJumpGJBaseGameLayer, GJBaseGameLayer) {
         JumpHealthMeter* jumpMeter = nullptr;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         auto f = m_fields.self();
 
         if (!on) return cue::resetNode(f->jumpMeter);

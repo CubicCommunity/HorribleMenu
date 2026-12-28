@@ -44,7 +44,7 @@ class $modify(HealthPlayLayer, PlayLayer) {
         Label* healthLabel = nullptr;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         auto f = m_fields.self();
 
         if (!on) {

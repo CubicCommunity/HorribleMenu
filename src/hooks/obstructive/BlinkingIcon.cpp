@@ -28,7 +28,7 @@ static auto const o = Option::create(THIS_ID)
 class $modify(BlinkingIconPlayLayer, PlayLayer) {
     HORRIBLE_DELEGATE_HOOKS(THIS_ID);
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             unschedule(schedule_selector(BlinkingIconPlayLayer::blink));
 

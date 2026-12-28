@@ -36,7 +36,7 @@ class $modify(AdvertsPlayLayer, PlayLayer) {
         Ref<RandomAd> ad = nullptr;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             unschedule(schedule_selector(AdvertsPlayLayer::showAd));
 

@@ -31,7 +31,7 @@ class $modify(PausePlayLayer, PlayLayer) {
         uint8_t chance = options::getChance(THIS_ID);
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             unschedule(schedule_selector(PausePlayLayer::pause));
 

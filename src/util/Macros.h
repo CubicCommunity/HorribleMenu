@@ -2,7 +2,7 @@
 
 #define HORRIBLE_SETUP_INTERFACE_FUNC_NAME hmSetupInterface
 
-#define HORRIBLE_SETUP_INTERFACE_FUNC void HORRIBLE_SETUP_INTERFACE_FUNC_NAME(bool on = true)
+#define HORRIBLE_SETUP_INTERFACE_FUNC(var) void HORRIBLE_SETUP_INTERFACE_FUNC_NAME(bool var = true)
 
 #define HORRIBLE_MODIFY_EVENT_HANDLER(Base, Derived)                                                                           \
     cs::brkd::horrible::listenForHorribleOptionChanges(                                                                        \

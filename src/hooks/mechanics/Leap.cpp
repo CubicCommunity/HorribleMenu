@@ -46,7 +46,7 @@ class $modify(LeapGJBaseGameLayer, GJBaseGameLayer) {
         Ref<ProgressBar> chargeMeter = nullptr;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         auto f = m_fields.self();
 
         if (!on) {

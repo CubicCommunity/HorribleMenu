@@ -40,7 +40,7 @@ class $modify(SpamPlayLayer, PlayLayer) {
         Ref<SpamChallenge> currentSpam = nullptr;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             cue::resetNode(m_fields->currentSpam);
 

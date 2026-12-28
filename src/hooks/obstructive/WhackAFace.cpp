@@ -49,7 +49,7 @@ class $modify(WhackAFacePlayLayer, PlayLayer) {
         }
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             unschedule(schedule_selector(WhackAFacePlayLayer::doWhack));
             m_fields->clearWhackBtns();

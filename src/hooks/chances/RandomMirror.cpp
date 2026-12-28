@@ -32,7 +32,7 @@ class $modify(RandomMirrorPlayLayer, PlayLayer) {
         bool isFlipped = false;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             unschedule(schedule_selector(RandomMirrorPlayLayer::nextFlipPortal));
             unschedule(schedule_selector(RandomMirrorPlayLayer::flipPortal));

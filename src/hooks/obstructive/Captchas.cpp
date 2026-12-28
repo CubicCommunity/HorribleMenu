@@ -44,7 +44,7 @@ class $modify(CaptchaPlayLayer, PlayLayer) {
         float defSpeed = 0.0f;
     };
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             unschedule(schedule_selector(CaptchaPlayLayer::doCaptcha));
 

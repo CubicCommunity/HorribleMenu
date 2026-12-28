@@ -49,7 +49,7 @@ static constexpr auto g_confettis = std::to_array({
 class $modify(ConfettiPlayLayer, PlayLayer) {
     HORRIBLE_DELEGATE_HOOKS(THIS_ID);
 
-    HORRIBLE_SETUP_INTERFACE_FUNC {
+    HORRIBLE_SETUP_INTERFACE_FUNC(on) {
         if (!on) {
             unschedule(schedule_selector(ConfettiPlayLayer::nextConfetti));
             unschedule(schedule_selector(ConfettiPlayLayer::confetti));
