@@ -2,28 +2,26 @@
 
 #include <Geode/cocos/base_nodes/CCNode.h>
 
-namespace cs::brkd::horrible {
-    namespace ui {
-        class InputMeter final : public cocos2d::CCNode {
-        private:
-            struct Impl;
-            std::unique_ptr<Impl> m_impl;
+namespace cs::brkd::horrible::ui {
+    class InputMeter final : public cocos2d::CCNode {
+    private:
+        struct Impl;
+        std::unique_ptr<Impl> m_impl;
 
-        protected:
-            InputMeter();
-            ~InputMeter();
+    protected:
+        InputMeter();
+        ~InputMeter();
 
-            void update(float dt) override;
+        void update(float dt) override;
 
-            bool init() override;
+        bool init() override;
 
-        public:
-            static InputMeter* create();
+    public:
+        static InputMeter* create();
 
-            void playPause(bool play);
+        void playPause(bool play);
 
-            bool isDeath() const noexcept;
-            bool isDanger() const noexcept;
-        };
+        bool isDeath() const noexcept;
+        bool isDanger() const noexcept;
     };
 };

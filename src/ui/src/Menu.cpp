@@ -542,8 +542,7 @@ bool Menu::init(std::optional<std::string> theme) {
 
                     // if (!argon::signedIn()) {
                     cw::popups::showDiscord();
-
-                    return;
+                    //      return;
                     // };
 
                     // if (auto popup = MenuDiscord::create(m_impl->theme)) popup->show();

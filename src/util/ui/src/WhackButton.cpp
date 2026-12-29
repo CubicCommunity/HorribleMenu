@@ -47,7 +47,7 @@ struct WhackButton::Impl final {
     bool success = false;
     Callback callback = nullptr;
 
-    constexpr auto getButtonColor(int diff) const noexcept {
+    constexpr auto getButtonColor(uint8_t diff) const noexcept {
         if (diff <= 3) return CircleBaseColor::Green;
         if (diff <= 7) return CircleBaseColor::Blue;
 
