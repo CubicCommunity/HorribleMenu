@@ -55,7 +55,7 @@ static auto const oTidal = Option::create(THIS_ID_TIDAL)
 static StringSet g_jsSet;
 static std::vector<std::weak_ptr<Hook>> g_jsHooks;
 
-namespace js_internal {
+namespace hm::feat::js {
     static constexpr auto getLevelInfo(std::string_view id) noexcept {
         if (id == THIS_ID_GRIEF) return HORRIBLE_JUMPSCARES_GRIEF;
         if (id == THIS_ID_CONGREG) return HORRIBLE_JUMPSCARES_CONGREG;
@@ -87,28 +87,28 @@ namespace js_internal {
 };
 
 $on_mod(Loaded) {
-    js_internal::toggleOption(THIS_ID_GRIEF, options::isEnabled(THIS_ID_GRIEF));
-    js_internal::toggleOption(THIS_ID_CONGREG, options::isEnabled(THIS_ID_CONGREG));
-    js_internal::toggleOption(THIS_ID_TIDAL, options::isEnabled(THIS_ID_TIDAL));
+    hm::feat::js::toggleOption(THIS_ID_GRIEF, options::isEnabled(THIS_ID_GRIEF));
+    hm::feat::js::toggleOption(THIS_ID_CONGREG, options::isEnabled(THIS_ID_CONGREG));
+    hm::feat::js::toggleOption(THIS_ID_TIDAL, options::isEnabled(THIS_ID_TIDAL));
 
     listenForHorribleOptionChanges(
         THIS_ID_GRIEF,
         [](OptionSave data) {
-            js_internal::toggleOption(THIS_ID_GRIEF, data.enabled);
+            hm::feat::js::toggleOption(THIS_ID_GRIEF, data.enabled);
         }
     );
 
     listenForHorribleOptionChanges(
         THIS_ID_CONGREG,
         [](OptionSave data) {
-            js_internal::toggleOption(THIS_ID_CONGREG, data.enabled);
+            hm::feat::js::toggleOption(THIS_ID_CONGREG, data.enabled);
         }
     );
 
     listenForHorribleOptionChanges(
         THIS_ID_TIDAL,
         [](OptionSave data) {
-            js_internal::toggleOption(THIS_ID_TIDAL, data.enabled);
+            hm::feat::js::toggleOption(THIS_ID_TIDAL, data.enabled);
         }
     );
 }
@@ -116,7 +116,7 @@ $on_mod(Loaded) {
 static void tryJumpscare() {
     for (auto const& js : g_jsSet) {
         if (cw::rng::fast() <= options::getChance(js)) {
-            auto const level = js_internal::getLevelInfo(js);
+            auto const level = hm::feat::js::getLevelInfo(js);
 
             log::debug("jumpscare for {} triggered!", level);
             return jumpscares::switchLevel(level, false, [level](auto) {

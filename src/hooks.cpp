@@ -176,7 +176,7 @@ class $modify(HMFloatBtnLevelEditorLayer, LevelEditorLayer) {
     bool init(GJGameLevel* level, bool noUI) {
         if (!LevelEditorLayer::init(level, noUI)) return false;
 
-        m_fields.self();  // lazy init
+        m_fields.self();  // lazy, innit?
         hooks::toggleButton(false, true);
 
         return true;
