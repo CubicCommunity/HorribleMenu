@@ -14,12 +14,39 @@
 #include <cue/Util.hpp>
 
 #include <Geode/ui/Toggler.hpp>
+#include <Geode/ui/BoxedLabel.hpp>
 #include <Geode/ui/Notification.hpp>
 
 #include <Geode/binding/ButtonSprite.hpp>
 
 using namespace geode::prelude;
 using namespace hm::prelude;
+
+namespace hm::impl {
+    static constexpr auto getTierText(SillyTier silly) noexcept {
+        switch (silly) {
+            default: return "NONE";
+
+            case SillyTier::Low: return "Low";
+            case SillyTier::Medium: return "Medium";
+            case SillyTier::High: return "High";
+        };
+    }
+
+    static constexpr auto getTierColor(SillyTier silly) noexcept {
+        switch (silly) {
+            default: return cw::colors::white;
+
+            case SillyTier::Low: return cw::colors::green;
+            case SillyTier::Medium: return cw::colors::yellow;
+            case SillyTier::High: return cw::colors::red;
+        };
+    }
+
+    static constexpr std::pair<ZStringView, ccColor3B> getTierData(SillyTier silly) noexcept {
+        return { getTierText(silly), getTierColor(silly) };
+    }
+};
 
 bool MenuNothingNode::init(CCSize const& size, CCPoint const& pos) {
     if (!CCNode::init()) return false;
@@ -33,22 +60,18 @@ bool MenuNothingNode::init(CCSize const& size, CCPoint const& pos) {
     auto label = Label::create("No options found :(", cw::font::big);
     label->setScale(0.5f);
     label->setOpacity(250);
-    label->setAnchorPoint({ 0.5, 0 });
     label->setAlignment(Label::Alignment::Center);
-    label->setLimitLabelWidth(getScaledContentWidth() * 0.875f, label->getScale(), label->getScale() * 0.125f);
-    label->setPosition(getScaledContentSize() / 2.0f);
+    label->setLimitLabelWidth(getContentWidth() * 0.875f, label->getScale(), label->getScale() * 0.125f);
 
-    addChild(label, 1);
+    addChildAtPosition(label, Anchor::Center, {}, cw::anchor::bottom);
 
     auto labelHint = Label::create("Try searching other keywords, or change some filters!", cw::font::chat);
     labelHint->setScale(0.625f);
     labelHint->setOpacity(200);
-    labelHint->setAnchorPoint({ 0.5, 1 });
     labelHint->setAlignment(Label::Alignment::Center);
-    labelHint->setLimitLabelWidth(getScaledContentWidth() * 0.875f, labelHint->getScale(), labelHint->getScale() * 0.125f);
-    labelHint->setPosition(getScaledContentSize() / 2.0f);
+    labelHint->setLimitLabelWidth(getContentWidth() * 0.875f, labelHint->getScale(), labelHint->getScale() * 0.125f);
 
-    addChild(labelHint);
+    addChildAtPosition(labelHint, Anchor::Center, {}, cw::anchor::top);
 
     return true;
 }
@@ -122,26 +145,6 @@ struct MenuOptionCell::Impl final {
             case SillyTier::High: return "<cr>Silly Tier - HIGH</c>";
         };
     }
-
-    constexpr auto getTierColor(SillyTier silly) const noexcept {
-        switch (silly) {
-            default:
-                return cw::colors::white;
-                break;
-
-            case SillyTier::Low:
-                return cw::colors::green;
-                break;
-
-            case SillyTier::Medium:
-                return cw::colors::yellow;
-                break;
-
-            case SillyTier::High:
-                return cw::colors::red;
-                break;
-        };
-    }
 };
 
 MenuOptionCell::MenuOptionCell() : m_impl(std::make_unique<Impl>()) {}
@@ -180,7 +183,7 @@ bool MenuOptionCell::init(CCSize const& size, SharedOption option, ZStringView t
             .texture = cw::sprites::squares::white,
         }
     );
-    bg->setColor(m_impl->getTierColor(m_impl->option->getSillyTier()));
+    bg->setColor(hm::impl::getTierColor(m_impl->option->getSillyTier()));
 
     addChildAtPosition(bg, Anchor::Center);
 
@@ -395,13 +398,11 @@ MenuOptionCell* MenuOptionCell::create(CCSize const& size, SharedOption option, 
 bool MenuOptionInfoPage::init(SharedOption const& opt, ZStringView theme) {
     static constexpr auto WIDTH = 265.0f;
 
-    auto label = Label::createRich(opt->getDescription(), cw::font::chat);
+    auto label = BoxedLabel::create(opt->getDescription(), cw::font::chat, WIDTH - 32.5f);
     label->setID("description-label");
-    label->setScale(0.825f);
-    label->setMaxWidth(WIDTH - 25.0f);
-    label->setAlignment(Label::Alignment::Center);
+    label->setTextScale(0.75f);
 
-    if (!Popup::init({ WIDTH, std::max(125.0f, label->getScaledContentHeight() + 75.0f) }, themes::getBackgroundSprite(theme))) return false;
+    if (!Popup::init({ WIDTH, label->getScaledContentHeight() + 120.0f }, themes::getBackgroundSprite(theme))) return false;
 
     auto btns = themes::getCircleBaseColor(theme);
 
@@ -409,7 +410,31 @@ bool MenuOptionInfoPage::init(SharedOption const& opt, ZStringView theme) {
     setTitle(opt->getName());
     setCloseButtonSpr(themes::createThemeCircleSprite(btns));
 
-    m_mainLayer->addChildAtPosition(label, Anchor::Center, { 0.0f, 5.0f });
+    m_closeBtn->setVisible(false);
+
+    m_mainLayer->addChildAtPosition(label, Anchor::Top, { 0.0f, -35.0f }, cw::anchor::top);
+
+    auto sillyLabel = Label::create("Silliness Tier", cw::font::gold);
+    sillyLabel->setScale(0.475f);
+    sillyLabel->setAlignment(Label::Alignment::Center);
+
+    m_mainLayer->addChildAtPosition(sillyLabel, Anchor::Bottom, { 0.0f, 55.0f }, cw::anchor::top);
+
+    auto splitLine = CCSprite::createWithSpriteFrameName("floorLine_01_001.png");
+    splitLine->setScale(0.5f);
+    splitLine->setOpacity(128);
+
+    m_mainLayer->addChildAtPosition(splitLine, Anchor::Bottom, { 0.0f, 57.5f });
+
+    auto const sillyData = hm::impl::getTierData(opt->getSillyTier());
+
+    auto sillyTierLabel = Label::create(sillyData.first, cw::font::big);
+    sillyTierLabel->setID("silly-tier-label");
+    sillyTierLabel->setColor(sillyData.second);
+    sillyTierLabel->setAlignment(Label::Alignment::Center);
+    sillyTierLabel->setLimitLabelWidth(sillyLabel->getScaledContentWidth() * 1.25f, 0.75f);
+
+    m_mainLayer->addChildAtPosition(sillyTierLabel, Anchor::Bottom, { 0.0f, 60.0f }, cw::anchor::bottom);
 
     auto btn = Button::createWithNode(
         ButtonSprite::create("OK", cw::font::gold, themes::getButtonSquareSprite(theme)),
@@ -419,7 +444,7 @@ bool MenuOptionInfoPage::init(SharedOption const& opt, ZStringView theme) {
     );
     btn->setID("ok-btn");
     btn->setScale(0.825f);
-    btn->setScaleMultiplier(1.125f);
+    btn->setScaleMultiplier(1.25f);
 
     m_mainLayer->addChildAtPosition(btn, Anchor::Bottom, { 0.0f, btn->getScaledContentHeight() * 0.875f });
 
