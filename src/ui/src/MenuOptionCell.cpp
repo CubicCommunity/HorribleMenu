@@ -16,6 +16,8 @@
 #include <Geode/ui/Toggler.hpp>
 #include <Geode/ui/Notification.hpp>
 
+#include <Geode/binding/ButtonSprite.hpp>
+
 using namespace geode::prelude;
 using namespace hm::prelude;
 
@@ -261,17 +263,8 @@ bool MenuOptionCell::init(CCSize const& size, SharedOption option, ZStringView t
     // info button
     auto infoBtn = Button::createWithSpriteFrameName(
         (m_impl->incompat == IncompatType::None) ? (onlineCompat ? cw::sprites::info : "info-warning.png"_gode) : "info-alert.png"_gode,
-        [this](auto) {
-            auto formatDesc = fmt::format("{}\n\n{}{}{}", (m_impl->option->getDescription().size() > 0) ? m_impl->option->getDescription() : "<cc>No description provided.</c>", m_impl->option->isOnline() ? "<co>An internet connection is required.</c>\n" : "", m_impl->getTierDescString(m_impl->option->getSillyTier(), m_impl->incompat), m_impl->option->isCheating() ? "\n<ca>Cheat Option</c>" : "");
-
-            cw::showAlert(
-                m_impl->option->getName(),
-                std::move(formatDesc),
-                "OK",
-                nullptr,
-                nullptr,
-                375.0f
-            );
+        [this, theme = std::string{ theme }](auto) {
+            MenuOptionInfoPage::create(m_impl->option, theme)->show();
 
             auto saved = options::get(m_impl->option->getID());
             if (!saved.viewed) {
@@ -391,6 +384,51 @@ MenuOptionCell* MenuOptionCell::createView(float width, SharedOption option, ZSt
 MenuOptionCell* MenuOptionCell::create(CCSize const& size, SharedOption option, ZStringView theme, bool devMode, bool hasInternet, bool view) {
     auto ret = new MenuOptionCell();
     if (ret->init(size, std::move(option), theme, devMode, hasInternet, view)) {
+        ret->autorelease();
+        return ret;
+    };
+
+    delete ret;
+    return nullptr;
+}
+
+bool MenuOptionInfoPage::init(SharedOption const& opt, ZStringView theme) {
+    static constexpr auto WIDTH = 265.0f;
+
+    auto label = Label::createRich(opt->getDescription(), cw::font::chat);
+    label->setID("description-label");
+    label->setScale(0.825f);
+    label->setMaxWidth(WIDTH - 25.0f);
+    label->setAlignment(Label::Alignment::Center);
+
+    if (!Popup::init({ WIDTH, std::max(125.0f, label->getScaledContentHeight() + 75.0f) }, themes::getBackgroundSprite(theme))) return false;
+
+    auto btns = themes::getCircleBaseColor(theme);
+
+    setID(fmt::format("info-{}"_spr, opt->getID()));
+    setTitle(opt->getName());
+    setCloseButtonSpr(themes::createThemeCircleSprite(btns));
+
+    m_mainLayer->addChildAtPosition(label, Anchor::Center, { 0.0f, 5.0f });
+
+    auto btn = Button::createWithNode(
+        ButtonSprite::create("OK", cw::font::gold, themes::getButtonSquareSprite(theme)),
+        [this](Button* sender) {
+            onClose(sender);
+        }
+    );
+    btn->setID("ok-btn");
+    btn->setScale(0.825f);
+    btn->setScaleMultiplier(1.125f);
+
+    m_mainLayer->addChildAtPosition(btn, Anchor::Bottom, { 0.0f, btn->getScaledContentHeight() * 0.875f });
+
+    return true;
+}
+
+MenuOptionInfoPage* MenuOptionInfoPage::create(SharedOption const& opt, ZStringView theme) {
+    auto ret = new MenuOptionInfoPage();
+    if (ret->init(opt, theme)) {
         ret->autorelease();
         return ret;
     };

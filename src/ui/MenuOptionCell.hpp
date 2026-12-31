@@ -33,4 +33,12 @@ namespace cs::brkd::horrible {
         SharedOption const& getOption() const noexcept;
         bool isCompatible() const noexcept;
     };
+
+    class MenuOptionInfoPage final : public geode::Popup {
+    protected:
+        bool init(SharedOption const& opt, geode::ZStringView theme);
+
+    public:
+        static MenuOptionInfoPage* create(SharedOption const& opt, geode::ZStringView theme);
+    };
 };
