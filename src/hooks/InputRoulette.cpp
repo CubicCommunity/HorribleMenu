@@ -27,7 +27,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Input Roulette")
-                          ->setDescription("A meter will show on the right-hand side of the screen during gameplay indicating the safe and not-so-safe times to press your jump button. If the arrow happens to be in an unsafe area when you press jump, you're at risk. Press while <cy>yellow</c>, you have a 50/50 chance of dying, press while <cr>red</c>, and you're guaranteed to die. Press while <cg>green</c>, and you're safe.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("A meter will show on the right-hand side of the screen during gameplay indicating the safe and not-so-safe times to press your jump button. If the arrow happens to be in an unsafe area when you press jump, you're at risk. Press while <cy>yellow</c>, you have a 50/50 chance of dying, press while <cr>red</c>, and you're guaranteed to die. Press while <cg>green</c>, and you're safe.")
                           ->setCategory(category::misc)
                           ->setSillyTier(SillyTier::High)
                           ->autoRegister();

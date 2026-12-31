@@ -23,7 +23,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Motivational Quotes")
-                          ->setDescription("You'll get motivational messages while playing! The motivator isn't in the best mood, though...\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("You'll get motivational messages while playing! The motivator isn't in the best mood, though...")
                           ->setCategory(category::obstructive)
                           ->setSillyTier(SillyTier::Low)
                           ->autoRegister();

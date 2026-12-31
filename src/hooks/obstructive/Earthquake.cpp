@@ -18,7 +18,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Earthquake")
-                          ->setDescription("Constantly shakes the camera while playing a level.\n<cl>created by ArcticWoof</c>")
+                          ->setDescription("Constantly shakes the camera while playing a level.")
                           ->setCategory(category::obstructive)
                           ->setSillyTier(SillyTier::Low)
                           ->autoRegister();

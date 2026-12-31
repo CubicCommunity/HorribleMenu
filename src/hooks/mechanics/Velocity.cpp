@@ -29,7 +29,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Powering Velocity")
-                          ->setDescription("Your movement speed gradually decreases the longer you go without pressing your jump button. Hold it to recover your speed.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("Your movement speed gradually decreases the longer you go without pressing your jump button. Hold it to recover your speed.")
                           ->setCategory(category::mechanics)
                           ->setSillyTier(SillyTier::High)
                           ->setCheating(true)

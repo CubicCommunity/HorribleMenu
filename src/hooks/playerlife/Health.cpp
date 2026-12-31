@@ -28,7 +28,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Player Health")
-                          ->setDescription("Add a health bar and decreases everytime you collide with a hazard. If your health reaches zero, the player dies.\n<cl>suggested by Cheeseworks</c>")
+                          ->setDescription("Add a health bar and decreases everytime you collide with a hazard. If your health reaches zero, the player dies.")
                           ->setCategory(category::playerlife)
                           ->setSillyTier(SillyTier::Low)
                           ->setCheating(true)

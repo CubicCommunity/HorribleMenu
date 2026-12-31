@@ -20,7 +20,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Random Reverses")
-                          ->setDescription("Every time you jump, there's a chance your player might start to move in the opposite direction for a few seconds.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("Every time you jump, there's a chance your player might start to move in the opposite direction for a few seconds.")
                           ->setCategory(category::randoms)
                           ->setSillyTier(SillyTier::High)
                           ->setCheating(true)

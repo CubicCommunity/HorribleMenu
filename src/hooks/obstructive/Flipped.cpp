@@ -18,7 +18,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("FLIPPED")
-                          ->setDescription("Sometimes while playing, your entire screen will just do a flip!\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("Sometimes while playing, your entire screen will just do a flip!")
                           ->setCategory(category::obstructive)
                           ->setSillyTier(SillyTier::High)
                           ->autoRegister();

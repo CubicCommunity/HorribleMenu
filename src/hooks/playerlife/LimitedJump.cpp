@@ -25,7 +25,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Limited Jump Energy")
-                          ->setDescription("You only have a limited amount of jump inputs you can make for a period of time, which will regenerate at a random pace over time. Run out of available inputs too quickly, and your character will die.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("You only have a limited amount of jump inputs you can make for a period of time, which will regenerate at a random pace over time. Run out of available inputs too quickly, and your character will die.")
                           ->setCategory(category::playerlife)
                           ->setSillyTier(SillyTier::Medium)
                           ->autoRegister();

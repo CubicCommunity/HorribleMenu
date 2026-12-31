@@ -19,7 +19,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Random Achievements")
-                          ->setDescription("Randomly play the achievement sound when clicking buttons.\n<cl>suggested by Cheeseworks</c>")
+                          ->setDescription("Randomly play the achievement sound when clicking buttons.")
                           ->setCategory(category::misc)
                           ->setSillyTier(SillyTier::Low)
                           ->autoRegister();

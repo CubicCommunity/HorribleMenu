@@ -24,7 +24,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("da real floating button")
-                          ->setDescription("You'll have a floating button constantly zooming around your screen during gameplay. If you press it, your character will immediately die.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("You'll have a floating button constantly zooming around your screen during gameplay. If you press it, your character will immediately die.")
                           ->setCategory(category::obstructive)
                           ->setSillyTier(SillyTier::Medium)
                           ->autoRegister();

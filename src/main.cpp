@@ -3,6 +3,8 @@
 #include <ui/Menu.h>
 #include <ui/MenuButton.h>
 
+#include <ext/extensions.hpp>
+
 #include <rhatt/ui/utils.hpp>
 
 #include <rhatt/ui/nodes/KofiSetting.hpp>
@@ -78,6 +80,7 @@ $on_game(Loaded) {
     listenForAllHorribleOptionChanges(
         [](std::string_view id, OptionSave data) {
             log::trace("Global options listener detected {} being {}, {}, {}", id, data.enabled ? "enabled" : "disabled", data.pin ? "pinned" : "unpinned", data.viewed ? "viewed" : "not viewed yet");
+            ext::toggleOpt(id, data.enabled);
         }
     );
 
@@ -90,16 +93,16 @@ $on_game(Loaded) {
     ButtonSettingPressedEventV3(Mod::get(), "utils")
         .listen([](std::string_view buttonKey) {
             if (buttonKey == "copy-list") {
-                std::string list;
+                StringBuffer list;
 
                 for (auto const& [id, o] : OptionManager::get()->getAllOptions()) {
-                    if (o->isEnabled()) list = fmt::format("{}{} | {}\n", list, o->isCheating() ? "!" : " ", id);
+                    if (o->isEnabled()) list.append("{} | {}\n", o->isCheating() ? "!" : "+", id);
                 };
 
-                if (list.empty()) {
+                if (list.view().empty()) {
                     Notification::create("No options enabled", NotificationIcon::Error)->show();
                 } else {
-                    clipboard::write(list);
+                    clipboard::write(list.c_str());
                     Notification::create("Copied list to clipboard", NotificationIcon::Success)->show();
                 };
             } else if (buttonKey == "disable-cheats") {
@@ -126,6 +129,8 @@ $on_game(Loaded) {
     // (void)branding::registerBrand(GEODE_MOD_ID, "https://moddev.cheeseworks.gay/cdn/cubic_horriblemenu.webp", branding::Type::URL);
 
     LOADED_ONCE = true;
+
+    ext::setupInterface();
 }
 
 $on_game(TexturesLoaded) {

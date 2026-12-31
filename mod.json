@@ -41,7 +41,11 @@
         }
     },
     "dependencies": {
-        "cheeseworks.api": ">=1.0.0"
+        "cheeseworks.api": ">=1.0.0",
+        "eclipse.eclipse-menu": {
+            "version": ">=1.10.0",
+            "required": false
+        }
     },
     "api": {
         "include": [

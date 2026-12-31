@@ -30,7 +30,7 @@ static constexpr auto g_healthID = "health";
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Oxygen Level")
-                          ->setDescription("Limited oxygen level for the player. If oxygen runs out, the player dies. Oxygen usage increases while you hold down jump. You re-gain oxygen as a flying gamemode.\n<cl>suggested by ArcticWoof</c>")
+                          ->setDescription("Limited oxygen level for the player. If oxygen runs out, the player dies. Oxygen usage increases while you hold down jump. You re-gain oxygen as a flying gamemode.")
                           ->setCategory(category::playerlife)
                           ->setSillyTier(SillyTier::High)
                           ->autoRegister();

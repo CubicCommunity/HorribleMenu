@@ -26,7 +26,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Spam Challenge!")
-                          ->setDescription("Sometimes mercilessly forces a challenge on you to spam an input sometimes while playing a level in Normal mode.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("Sometimes mercilessly forces a challenge on you to spam an input sometimes while playing a level in Normal mode.")
                           ->setCategory(category::obstructive)
                           ->setSillyTier(SillyTier::High)
                           ->autoRegister();

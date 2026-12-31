@@ -16,7 +16,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Double-Jump")
-                          ->setDescription("Allows your character to double-jump in a level.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("Allows your character to double-jump in a level.")
                           ->setCategory(category::mechanics)
                           ->setSillyTier(SillyTier::Low)
                           ->setCheating(true)

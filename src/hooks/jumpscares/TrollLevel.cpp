@@ -21,7 +21,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("You're Getting Trolled")
-                          ->setDescription("A chance when loading a level, to instead load a funny troll level.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("A chance when loading a level, to instead load a funny troll level.")
                           ->setCategory(category::jumpscares)
                           ->setSillyTier(SillyTier::High)
                           ->setOnline(true)

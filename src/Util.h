@@ -2,6 +2,8 @@
 
 #include <hm.h>
 
+#include <rhatt/base/Singleton.hpp>
+
 #include <Geode/loader/Mod.hpp>
 
 // Quick utility methods for Horrible Menu
@@ -43,5 +45,13 @@ namespace cs::brkd::horrible {
         inline constexpr auto chances = "Chances";
         inline constexpr auto obstructive = "Obstructive";
         inline constexpr auto misc = "Misc";
+    };
+
+    class CreditManager final : cw::base::Singleton<CreditManager> {
+        geode::utils::StringMap<std::string> m_credits;
+
+    public:
+        void setCredit(std::string id, std::string text);
+        std::optional<geode::ZStringView> getCredit(std::string_view);
     };
 };

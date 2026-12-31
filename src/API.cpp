@@ -1,3 +1,5 @@
+#include <ext/extensions.hpp>
+
 #define GEODE_DEFINE_EVENT_EXPORTS
 #include <horrible/API.h>
 #include <horrible/OptionalAPI.hpp>
@@ -243,6 +245,8 @@ Result<> OptionManager::registerOption(SharedOption option) {
         log::debug("Registered option {} of category {}", option->getID(), option->getCategory());
 
         m_impl->optHashes.emplace(option->getIDHash(), option->getIDShared());
+
+        ext::registerOpt(option);
 
         if (cheats == 0 && m_impl->enabledCheats.size() > cheats) (void)OptionCheatingEvent().send(true);
     };

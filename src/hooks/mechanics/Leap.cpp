@@ -30,7 +30,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Charged Leap")
-                          ->setDescription("While you're a ground-based game mode, you'll be forced to charge up every jump you make. The higher the charge, the further upwards and forwards you'll be boosted.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("While you're a ground-based game mode, you'll be forced to charge up every jump you make. The higher the charge, the further upwards and forwards you'll be boosted.")
                           ->setCategory(category::mechanics)
                           ->setSillyTier(SillyTier::High)
                           ->setCheating(true)

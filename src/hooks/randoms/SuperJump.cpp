@@ -21,7 +21,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Super Jump")
-                          ->setDescription("A chance for your jump input to make your player jump much higher than expected if jumping from the ground. Affects every game mode.\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("A chance for your jump input to make your player jump much higher than expected if jumping from the ground. Affects every game mode.")
                           ->setSillyTier(SillyTier::Medium)
                           ->setCategory(category::randoms)
                           ->setCheating(true)

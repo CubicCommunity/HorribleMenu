@@ -27,7 +27,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Agree To Our Terms!")
-                          ->setDescription("Whenever you try to jump, change gamemode, or interact with anything in the level, you must agree with the terms and conditions to continue playing.\n<cl>created by ArcticWoof</c>")
+                          ->setDescription("Whenever you try to jump, change gamemode, or interact with anything in the level, you must agree with the terms and conditions to continue playing.")
                           ->setCategory(category::obstructive)
                           ->setSillyTier(SillyTier::Medium)
                           ->setCheating(true)

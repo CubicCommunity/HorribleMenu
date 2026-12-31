@@ -22,7 +22,7 @@ using namespace hm::prelude;
 
 static auto const o = Option::create(THIS_ID)
                           ->setName("Friends")
-                          ->setDescription("Random friends fly across your screen while you play a level!\n<cl>created by Cheeseworks</c>")
+                          ->setDescription("Random friends fly across your screen while you play a level!")
                           ->setCategory(category::obstructive)
                           ->setSillyTier(SillyTier::Low)
                           ->autoRegister();
