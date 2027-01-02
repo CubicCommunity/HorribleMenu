@@ -107,5 +107,5 @@ namespace cs::brkd::horrible {
 template <>
 struct matjson::Serialize<cs::brkd::horrible::OptionSave> final {
     static geode::Result<cs::brkd::horrible::OptionSave> fromJson(Value const& value);
-    static matjson::Value toJson(cs::brkd::horrible::OptionSave const& value);
+    static Value toJson(cs::brkd::horrible::OptionSave const& value);
 };

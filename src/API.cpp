@@ -200,13 +200,10 @@ OptionManager::OptionManager() : m_impl(std::make_unique<Impl>()) {}
 OptionManager::~OptionManager() = default;
 
 void OptionManager::registerCategory(std::string category, SharedOption option) {
-    auto it = m_impl->categoryMap.find(category);
-
-    if (it != m_impl->categoryMap.end()) {
-        auto& list = m_impl->categoryMap[category];
-        list.push_back(option);
+    if (auto const it = m_impl->categoryMap.find(category); it != m_impl->categoryMap.end()) {
+        it->second.push_back(option);
     } else {
-        m_impl->categoryMap[category] = {};
+        m_impl->categoryMap[category].push_back(option);
     };
 }
 
@@ -297,7 +294,7 @@ std::vector<const Mod*> OptionManager::getMods() const {
     std::vector<const Mod*> out;
     out.reserve(m_impl->integrations.size());
 
-    for (auto const& [k, v] : m_impl->integrations) out.push_back(v);
+    for (auto const& v : m_impl->integrations | std::views::values) out.push_back(v);
 
     return out;
 }

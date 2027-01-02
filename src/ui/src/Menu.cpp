@@ -551,7 +551,7 @@ bool Menu::init(std::optional<std::string> theme) {
             {
                 "btn_kofi.png"_rat,
                 "support-development-btn",
-                [this](auto) {
+                [](auto) {
                     cw::popups::showSupport();
                 },
             },
@@ -595,7 +595,9 @@ bool Menu::init(std::optional<std::string> theme) {
     auto loader = Loader::get();
 
     m_impl->debLabel = Label::create(
-        m_impl->devMode ? fmt::format("{} ({}) {} ({}, Geode {}, GD {})", Mod::get()->getName(), Mod::get()->getID(), Mod::get()->getVersion().toVString(), platform::getString(), loader->getVersion(), loader->getGameVersion()) : fmt::format("{} {} ", Mod::get()->getName(), Mod::get()->getVersion().toVString()),
+        m_impl->devMode ?
+            fmt::format("{} ({}) {} ({}, Geode {}, GD {})", Mod::get()->getName(), Mod::get()->getID(), Mod::get()->getVersion().toVString(), platform::getString(), loader->getVersion(), loader->getGameVersion()) :
+            fmt::format("{} {} ", Mod::get()->getName(), Mod::get()->getVersion().toVString()),
         "chatFont.fnt"
     );
     m_impl->debLabel->setID("debug-label");

@@ -56,5 +56,5 @@ namespace cs::brkd::horrible {
 template <>
 struct matjson::Serialize<cs::brkd::horrible::LeadDevIcon> final {
     static geode::Result<cs::brkd::horrible::LeadDevIcon> fromJson(Value const& value);
-    static matjson::Value toJson(cs::brkd::horrible::LeadDevIcon const& value);
+    static Value toJson(cs::brkd::horrible::LeadDevIcon const& value);
 };

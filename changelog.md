@@ -1,5 +1,6 @@
 # v1.5.0 
 - Added new *Obstructive* option **Decolorized Gameplay**
+- Added profile system for enabled options
 - Added integration with [Eclipse Menu](https://geode-sdk.org/mods/eclipse.eclipse-menu)
 
 # v1.4.2 
